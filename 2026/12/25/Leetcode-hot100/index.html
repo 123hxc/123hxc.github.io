@@ -1,0 +1,1549 @@
+
+  <!DOCTYPE html>
+  <html lang="en"  data-theme="dark" >
+  <head>
+  <meta charset="utf-8">
+  
+
+  
+
+  
+
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_tq6stt6tcg';window.REIMU_CONFIG.clipboard_tips = {"success":"复制成功(*^▽^*)","fail":"复制失败 (ﾟ⊿ﾟ)ﾂ","copyright":{"enable":false,"count":50,"content":"本文版权：本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！"}};window.REIMU_CONFIG.code_block = {"expand":true};</script>
+  
+  <title>
+    Leetcode hot100 |
+    
+    likeclouders的博客
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media&#x3D;&#39;all&#39;">
+  
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_tq6stt6tcg.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  
+  
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+  
+  
+    <meta name="description" content="LeetCode Hot 100 · 题干与题解详解版 100 道题按 17 个专题排列。题干用中文重新表述，点击题名可核对力扣原题的全部数据范围。样例为自拟，数组下标从 0 开始，排名从 1 开始。树用层序表示，null 表示空孩子。 复杂度默认计入递归栈，排除输入和必须返回的结果。n、m 表示输入长度或矩阵行列数，h 为树高，w 为树的最大层宽。固定字母表按常数空间计算。排序空间按原地排序和">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Leetcode hot100">
+<meta property="og:url" content="http://example.com/2026/12/25/Leetcode-hot100/index.html">
+<meta property="og:site_name" content="likeclouders的博客">
+<meta property="og:description" content="LeetCode Hot 100 · 题干与题解详解版 100 道题按 17 个专题排列。题干用中文重新表述，点击题名可核对力扣原题的全部数据范围。样例为自拟，数组下标从 0 开始，排名从 1 开始。树用层序表示，null 表示空孩子。 复杂度默认计入递归栈，排除输入和必须返回的结果。n、m 表示输入长度或矩阵行列数，h 为树高，w 为树的最大层宽。固定字母表按常数空间计算。排序空间按原地排序和">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-25T04:04:29.000Z">
+<meta property="article:modified_time" content="2026-12-25T04:20:22.748Z">
+<meta property="article:author" content="likeclouders">
+<meta name="twitter:card" content="summary">
+  
+  
+    <link rel="alternate" href="/atom.xml" title="likeclouders的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/images/favicon.ico">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  
+  
+  
+    
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+  
+  
+    
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.0/dist/aos.css">
+
+  
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+  <body>
+    
+  <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi">
+        
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+        
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  </div>
+  <script>
+    var time = null;
+    var startLoading = () => {
+      time = Date.now();
+      document.getElementById('loader').classList.remove("loading");
+    }
+    var endLoading = () => {
+      if (!time) {
+        document.body.style.overflow = 'auto';
+        document.getElementById('loader').classList.add("loading");
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          document.body.style.overflow = 'auto';
+          document.getElementById('loader').classList.add("loading");
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    document.getElementById('loader').addEventListener('click', endLoading);
+  </script>
+
+<div id="copy-tooltip" style="pointer-events: none; opacity: 0; transition: all 0.2s ease; position: fixed;top: 50%;left: 50%;z-index: 999;transform: translate(-50%, -50%);color: white;background: rgba(0, 0, 0, 0.5);padding: 10px 15px;border-radius: 10px;">
+</div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav">
+    
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+            &#xe62b;
+          </div>
+          <a class="main-nav-link" href="/">Home</a>
+        </span>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+            &#xe62b;
+          </div>
+          <a class="main-nav-link" href="/archives">Archives</a>
+        </span>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+            &#xe62b;
+          </div>
+          <a class="main-nav-link" href="/about">About</a>
+        </span>
+      
+        <span class="main-nav-link-wrap">
+          <div class="main-nav-icon icon rotate">
+            &#xe62b;
+          </div>
+          <a class="main-nav-link" href="/friend">Friend</a>
+        </span>
+      
+    
+    <a id="main-nav-toggle" class="nav-icon"></a>
+  </nav>
+  <nav id="sub-nav">
+    
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed" target="_blank"></a>
+    
+    
+    
+  </nav>
+</div>
+<header id="header">
+  
+    
+      <img fetchpriority="high" src="/images/banner.webp" alt="Leetcode hot100">
+    
+  
+  <div id="header-outer">
+    <div id="header-title">
+      
+        
+        
+          <a href="/" id="logo">
+            <h1 data-aos="slide-up">Leetcode hot100</h1>
+          </a>
+        
+      
+      
+        
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+          
+        </h2>
+      
+    </div>
+  </div>
+</header>
+
+        <div id="content">
+          
+          <section id="main"><article id="post-Leetcode-hot100" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <a href="/2026/12/25/Leetcode-hot100/" class="article-date-link" data-aos="zoom-in">
+    <time datetime="2026-12-25T04:04:29.000Z" itemprop="datePublished">2026-12-25</time>
+    <time style="display: none;" id="post-update-time">2026-12-25</time>
+  </a>
+</div>
+
+      
+
+    </div>
+    <div class="hr-line"></div>
+    
+
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+      
+        <h1 id="leetcode-hot-100-题干与题解详解版"><a class="markdownIt-Anchor" href="#leetcode-hot-100-题干与题解详解版"></a> LeetCode Hot 100 · 题干与题解详解版</h1>
+<p>100 道题按 17 个专题排列。题干用中文重新表述，点击题名可核对力扣原题的全部数据范围。样例为自拟，数组下标从 0 开始，排名从 1 开始。树用层序表示，null 表示空孩子。</p>
+<p>复杂度默认计入递归栈，排除输入和必须返回的结果。n、m 表示输入长度或矩阵行列数，h 为树高，w 为树的最大层宽。固定字母表按常数空间计算。排序空间按原地排序和对数级调用栈估算。设计题统计结构所占的总空间。</p>
+<p><a target="_blank" rel="noopener" href="https://leetcode.cn/studyplan/top-100-liked/">官方题单</a></p>
+<p><a href="#%E5%93%88%E5%B8%8C">哈希（3）</a> · <a href="#%E5%8F%8C%E6%8C%87%E9%92%88">双指针（4）</a> · <a href="#%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3">滑动窗口（2）</a> · <a href="#%E5%AD%90%E4%B8%B2">子串（3）</a> · <a href="#%E6%99%AE%E9%80%9A%E6%95%B0%E7%BB%84">普通数组（5）</a> · <a href="#%E7%9F%A9%E9%98%B5">矩阵（4）</a> · <a href="#%E9%93%BE%E8%A1%A8">链表（14）</a> · <a href="#%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树（15）</a> · <a href="#%E5%9B%BE%E8%AE%BA">图论（4）</a> · <a href="#%E5%9B%9E%E6%BA%AF">回溯（8）</a> · <a href="#%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE">二分查找（6）</a> · <a href="#%E6%A0%88">栈（5）</a> · <a href="#%E5%A0%86">堆（3）</a> · <a href="#%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95">贪心算法（4）</a> · <a href="#%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划（10）</a> · <a href="#%E5%A4%9A%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">多维动态规划（5）</a> · <a href="#%E6%8A%80%E5%B7%A7">技巧（5）</a></p>
+<h2 id="哈希"><a class="markdownIt-Anchor" href="#哈希"></a> 哈希</h2>
+<h3 id="1-两数之和"><a class="markdownIt-Anchor" href="#1-两数之和"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/two-sum/">1. 两数之和</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums 和整数 target，找出两个不同下标，使对应元素之和等于 target，返回这两个下标。</p>
+<p>保证恰有一组解，返回顺序不限。同一位置只能使用一次，数值可以相同。</p>
+<p><strong>样例</strong>　<code>nums=[3,7,3], target=6 → [0,2]</code></p>
+<p><strong>题解 · 补数查表</strong></p>
+<p>扫到一个数时，先在哈希表里查“目标值减去当前数”，再记录当前数和下标。先查后存能避免重复使用自己，也能处理两个 3 凑成 6。</p>
+<p><strong>样例解析</strong>　两个 3 占不同位置，第二个 3 才能与第一个配对。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h3 id="49-字母异位词分组"><a class="markdownIt-Anchor" href="#49-字母异位词分组"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/group-anagrams/">49. 字母异位词分组</a></h3>
+<p><strong>题干</strong>　给定由小写英文字母组成的字符串数组 strs，把所有能通过重排字母互相得到的词放在一组，返回分组后的列表。</p>
+<p>每个输入项恰好保留一次，空串也要分组。组间及组内顺序不限。</p>
+<p><strong>样例</strong>　<code>strs=[&quot;ab&quot;,&quot;b&quot;,&quot;ba&quot;,&quot;ab&quot;,&quot;&quot;] → [[&quot;ab&quot;,&quot;ba&quot;,&quot;ab&quot;],[&quot;b&quot;],[&quot;&quot;]]</code></p>
+<p><strong>题解 · 频次签名</strong></p>
+<p>为每个词统计 26 个字母的次数，把按字母顺序排列的次数作为分组键。重排只改变位置，次数完全相同就能互相重排。</p>
+<p><strong>样例解析</strong>　三个双字母词都恰含一个 a 和一个 b，两个相同的 ab 也要保留。 L 表示所有字符串的字符总数，n 表示字符串个数，按哈希表平均代价估算。</p>
+<p><strong>复杂度</strong>　时间 平均 O(L+n)　·　空间 O(n)</p>
+<h3 id="128-最长连续序列"><a class="markdownIt-Anchor" href="#128-最长连续序列"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/longest-consecutive-sequence/">128. 最长连续序列</a></h3>
+<p><strong>题干</strong>　给定未排序的整数数组 nums，返回能从中选出的最长连续整数序列的长度。</p>
+<p>连续指相邻数值相差 1，原下标可以不相邻。重复值不增加长度，空数组返回 0。要求 O(n) 时间。</p>
+<p><strong>样例</strong>　<code>nums=[9,2,4,1,2,3] → 4</code></p>
+<p><strong>题解 · 集合查起点</strong></p>
+<p>用集合去重。只有当某个数的前一个整数不在集合中时，才从它开始向上数。每段只从起点展开一次，避免反复扫描后缀。</p>
+<p><strong>样例解析</strong>　只有 1 和 9 没有前驱，从 1 可以一直找到 4。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h2 id="双指针"><a class="markdownIt-Anchor" href="#双指针"></a> 双指针</h2>
+<h3 id="283-移动零"><a class="markdownIt-Anchor" href="#283-移动零"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/move-zeroes/">283. 移动零</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums，将所有 0 移到末尾，同时保留非零元素原有的先后顺序。</p>
+<p>直接修改 nums，不能复制整个数组。样例展示修改后的内容。</p>
+<p><strong>样例</strong>　<code>nums=[0,4,0,-2,4] → [4,-2,4,0,0]</code></p>
+<p><strong>题解 · 快慢指针</strong></p>
+<p>一个指针遍历，另一个指向下一个写入位置。遇到非零数就顺序写回，最后把剩余位置填零。写入位置始终不会越过读取位置。</p>
+<p><strong>样例解析</strong>　写完三个非零数后，只需把最后两个位置清零。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="11-盛最多水的容器"><a class="markdownIt-Anchor" href="#11-盛最多水的容器"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/container-with-most-water/">11. 盛最多水的容器</a></h3>
+<p><strong>题干</strong>　给定非负整数数组 height，第 i 条竖线从 (i,0) 延伸到 (i,height[i])。任选两条线和横轴组成容器，返回最大盛水面积。</p>
+<p>容器不能倾斜，水面不能高于较短的线。两线之间的其他竖线不占容积。</p>
+<p><strong>样例</strong>　<code>height=[2,5,1,4] → 8</code></p>
+<p><strong>题解 · 对向双指针</strong></p>
+<p>从两端开始，容量等于间距乘较短高度。保留短边、向内移动长边只会缩小宽度，水位上限也不会提高，所以每轮舍弃短边。</p>
+<p><strong>样例解析</strong>　下标 1 和 3 相距 2，水深为 4，比选最外两条所得的 6 更大。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="15-三数之和"><a class="markdownIt-Anchor" href="#15-三数之和"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/3sum/">15. 三数之和</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums，返回所有和为 0 的三元组，每组使用三个不同下标，输出元素值。</p>
+<p>相同的数值组合只输出一次，即使有多种下标选法。结果顺序不限，无解返回空列表。</p>
+<p><strong>样例</strong>　<code>nums=[-2,0,1,1,2,0] → [[-2,0,2],[-2,1,1]]</code></p>
+<p><strong>题解 · 排序与双指针</strong></p>
+<p>排序后固定最小数，在其右侧用首尾指针夹逼。和偏小就增大左值，偏大就减小右值。命中后两端跳过重复值，固定数也要去重。</p>
+<p><strong>样例解析</strong>　两个 0 可任选一个配成第一组，却只产生一种答案。第二组必须使用两个 1。</p>
+<p><strong>复杂度</strong>　时间 O(n²)　·　空间 O(log n)</p>
+<h3 id="42-接雨水"><a class="markdownIt-Anchor" href="#42-接雨水"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/trapping-rain-water/">42. 接雨水</a></h3>
+<p><strong>题干</strong>　给定非负整数数组 height，按顺序排列宽度为 1、高度为对应元素值的柱子。求雨后所有凹槽能留住的水量总和。</p>
+<p>水可从两端流走，只有左右均有挡板的位置才能存水，柱子本身占据的体积不计。</p>
+<p><strong>样例</strong>　<code>height=[3,0,2,0,4] → 7</code></p>
+<p><strong>题解 · 两侧水位</strong></p>
+<p>在每轮开始时，把两端当前柱高计入各侧最高值。若左侧最高值较低或相等，就结算左端这一格，用左侧最高值减当前柱高，再把左端右移。反之对右端执行对称操作。</p>
+<p>原因在于一格的水位由两侧最高挡板中较低的一块决定。右侧已见到足够高的挡板后，即便未扫描区域还有更高的柱子，也无法让左端这一格的水位进一步升高。</p>
+<p><strong>样例解析</strong>　三个内部位置水位均为 3，分别存下 3、1、3 个单位。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h2 id="滑动窗口"><a class="markdownIt-Anchor" href="#滑动窗口"></a> 滑动窗口</h2>
+<h3 id="3-无重复字符的最长子串"><a class="markdownIt-Anchor" href="#3-无重复字符的最长子串"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/longest-substring-without-repeating-characters/">3. 无重复字符的最长子串</a></h3>
+<p><strong>题干</strong>　给定字符串 s，字符可包含字母、数字、符号和空格。求其中任意字符至多出现一次的最长连续子串长度。</p>
+<p>不能跳过中间字符，空串返回 0。</p>
+<p><strong>样例</strong>　<code>s=&quot;abba&quot; → 2</code></p>
+<p><strong>题解 · 可变窗口</strong></p>
+<p>记录每个字符上次出现的位置。新字符若已在窗口内，就把左端直接移到旧位置之后。旧位置落在窗口外时保持左端不动，每轮更新最大长度。</p>
+<p><strong>样例解析</strong>　读到第二个 b 后左端移至下标 2。末尾 a 上次出现在 0，不能把左端退回 1。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h3 id="438-找到字符串中所有字母异位词"><a class="markdownIt-Anchor" href="#438-找到字符串中所有字母异位词"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/find-all-anagrams-in-a-string/">438. 找到字符串中所有字母异位词</a></h3>
+<p><strong>题干</strong>　给定小写英文字符串 s 和 p，返回 s 中所有长度与 p 相同且能重排为 p 的连续子串的起始下标。</p>
+<p>匹配可以重叠，字符次数必须相同，答案顺序不限。</p>
+<p><strong>样例</strong>　<code>s=&quot;abab&quot;, p=&quot;ab&quot; → [0,1,2]</code></p>
+<p><strong>题解 · 定长窗口</strong></p>
+<p>窗口长度固定为 p 的长度。向右滑动时只更新离开和进入的字母次数。比较两份 26 项频次表，相同就记录窗口左端。</p>
+<p><strong>样例解析</strong>　三个窗口依次是 ab、ba、ab，频次都相同。 若 p 比 s 长，则没有完整窗口。</p>
+<p><strong>复杂度</strong>　时间 O(n+m)　·　空间 O(1)</p>
+<h2 id="子串"><a class="markdownIt-Anchor" href="#子串"></a> 子串</h2>
+<h3 id="560-和为-k-的子数组"><a class="markdownIt-Anchor" href="#560-和为-k-的子数组"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/subarray-sum-equals-k/">560. 和为 K 的子数组</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums 和整数 k，统计元素和恰为 k 的非空连续子数组个数。</p>
+<p>元素可能为负数或零。左右端点不同就分别计数，即使子数组内容相同。</p>
+<p><strong>样例</strong>　<code>nums=[1,-1,1], k=1 → 3</code></p>
+<p><strong>题解 · 前缀和计数</strong></p>
+<p>若当前前缀和为 S，之前每个和为 S−K 的前缀都对应一个答案。先查出现次数再登记 S。初始把和为 0 的空前缀记一次，才能算到从首项开始的区间。</p>
+<p><strong>样例解析</strong>　两个单独的 1 和整个数组都符合。最后一个位置之前已有两次前缀和为 0，因此一次增加两个答案。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h3 id="239-滑动窗口最大值"><a class="markdownIt-Anchor" href="#239-滑动窗口最大值"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/sliding-window-maximum/">239. 滑动窗口最大值</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums 和窗口宽度 k，窗口从最左边的 k 项开始，每次右移一格，直到覆盖最后一项。</p>
+<p>按移动顺序返回每个完整窗口中的最大值，共 n−k+1 项，其中 1 ≤ k ≤ n。</p>
+<p><strong>样例</strong>　<code>nums=[4,2,2,5,1], k=3 → [4,5,5]</code></p>
+<p><strong>题解 · 单调队列</strong></p>
+<p>双端队列存下标，先从队首移走过期项。新数入队前，从队尾删去所有不大于它的数，因为新数更晚过期。窗口形成后，队首就是最大值的位置。</p>
+<p><strong>样例解析</strong>　每个下标最多入队、出队各一次，所以连续弹出多个元素也不会让总时间变成平方级。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(k)</p>
+<h3 id="76-最小覆盖子串"><a class="markdownIt-Anchor" href="#76-最小覆盖子串"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/minimum-window-substring/">76. 最小覆盖子串</a></h3>
+<p><strong>题干</strong>　给定字符串 s 和 t，从 s 中找出覆盖 t 所有字符的最短连续子串，返回该子串。</p>
+<p>区分大小写，每个字符的出现次数至少达到 t 中的次数，顺序不限。无解返回空串，有解时最短答案唯一。</p>
+<p><strong>样例</strong>　<code>s=&quot;AXABCA&quot;, t=&quot;AAC&quot; → &quot;ABCA&quot;</code></p>
+<p><strong>题解 · 覆盖窗口</strong></p>
+<p>统计所需次数，向右扩展直到全部满足。随后不断记录更短答案并移走左端字符，直到某种字符不足。只有跨过所需次数时，才改变该字符的满足状态。</p>
+<p><strong>样例解析</strong>　后缀 CA 只有一个 A，必须向左延伸到第二个 A 才满足要求。</p>
+<p><strong>复杂度</strong>　时间 O(n+m)　·　空间 O(1)</p>
+<h2 id="普通数组"><a class="markdownIt-Anchor" href="#普通数组"></a> 普通数组</h2>
+<h3 id="53-最大子数组和"><a class="markdownIt-Anchor" href="#53-最大子数组和"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/maximum-subarray/">53. 最大子数组和</a></h3>
+<p><strong>题干</strong>　给定非空整数数组 nums，从中选取一段至少含一个元素的连续子数组，返回可能取得的最大元素和。</p>
+<p>只返回和，不能跳过中间元素或选择空段。</p>
+<p><strong>样例</strong>　<code>nums=[-4,-2,-7] → -2</code></p>
+<p><strong>题解 · 局部最优</strong></p>
+<p>维护恰好在当前位置结束的最大和。前一段和为负时从当前数重新开始，否则接上前一段。用首项初始化全局答案，避免全负数组误选空段。</p>
+<p><strong>样例解析</strong>　即使所有元素都为负，也必须选一个。这里仅选中间的 −2 最优。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="56-合并区间"><a class="markdownIt-Anchor" href="#56-合并区间"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/merge-intervals/">56. 合并区间</a></h3>
+<p><strong>题干</strong>　给定闭区间数组 intervals，每项 [start,end] 表示包含两个端点的一段范围。合并所有直接或间接重叠的区间。</p>
+<p>返回互不重叠且并集与原输入相同的区间数组，共用端点也算重叠。</p>
+<p><strong>样例</strong>　<code>intervals=[[5,8],[1,3],[3,6],[10,11]] → [[1,8],[10,11]]</code></p>
+<p><strong>题解 · 排序合并</strong></p>
+<p>按左端点升序排。若新区间的左端不超过上段右端，就把右端更新为两者较大值，否则另起一段。端点相等也算重叠。</p>
+<p><strong>样例解析</strong>　中间的 [3,6] 把 [1,3] 和 [5,8] 连成一段。</p>
+<p><strong>复杂度</strong>　时间 O(n log n)　·　空间 O(log n)</p>
+<h3 id="189-轮转数组"><a class="markdownIt-Anchor" href="#189-轮转数组"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/rotate-array/">189. 轮转数组</a></h3>
+<p><strong>题干</strong>　给定非空整数数组 nums 和非负整数 k，把每个元素循环向右移动 k 个位置，越过末尾的部分从开头接上。</p>
+<p>修改原数组。进阶要求额外空间为 O(1)。</p>
+<p><strong>样例</strong>　<code>nums=[1,2,3,4,5], k=7 → [4,5,1,2,3]</code></p>
+<p><strong>题解 · 三次翻转</strong></p>
+<p>先对长度取余。把数组看成前段和末尾 k 项，整体翻转会交换两段的位置，同时颠倒段内次序。再分别翻转两段即可恢复内部顺序。</p>
+<p><strong>样例解析</strong>　右移 7 位等于右移 2 位，整体翻转后两段为 5、4 和 3、2、1。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="238-除自身以外数组的乘积"><a class="markdownIt-Anchor" href="#238-除自身以外数组的乘积"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/product-of-array-except-self/">238. 除自身以外数组的乘积</a></h3>
+<p><strong>题干</strong>　给定至少含两项的整数数组 nums，返回等长数组 answer，其中第 i 项是除下标 i 以外所有元素的乘积。</p>
+<p>禁止除法，必须在 O(n) 时间内完成。进阶要求除输出数组外仅使用 O(1) 空间。</p>
+<p><strong>样例</strong>　<code>nums=[2,0,-3,4] → [0,-24,0,0]</code></p>
+<p><strong>题解 · 前后缀乘积</strong></p>
+<p>从左向右把当前位置左侧的乘积存入答案，再从右向左用一个变量累乘右侧元素并乘入答案。两趟都先使用乘积再纳入当前数，自然兼容零。</p>
+<p><strong>样例解析</strong>　只有略过零的位置才能得到非零结果。左右乘积法无需单独判断零的数量。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="41-缺失的第一个正数"><a class="markdownIt-Anchor" href="#41-缺失的第一个正数"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/first-missing-positive/">41. 缺失的第一个正数</a></h3>
+<p><strong>题干</strong>　给定未排序的整数数组 nums，返回其中没有出现的最小正整数。</p>
+<p>数组可以含零、负数和重复值。要求 O(n) 时间和 O(1) 额外空间，允许调整原数组。</p>
+<p><strong>样例</strong>　<code>nums=[3,4,-1,1] → 2</code></p>
+<p><strong>题解 · 原地归位</strong></p>
+<p>长度为 n 时答案至多为 n+1。把 1 到 n 内的每个数交换到“数值减一”的下标，目标位置已有相同数就停。再次扫描，第一个错位位置对应缺失值，全部就位则返回 n+1。</p>
+<p><strong>样例解析</strong>　归位后数组可为 [1,-1,3,4]。每次有效交换至少让一个数归位，所以总交换次数不超过 n。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h2 id="矩阵"><a class="markdownIt-Anchor" href="#矩阵"></a> 矩阵</h2>
+<h3 id="73-矩阵置零"><a class="markdownIt-Anchor" href="#73-矩阵置零"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/set-matrix-zeroes/">73. 矩阵置零</a></h3>
+<p><strong>题干</strong>　给定 m 行 n 列的整数矩阵 matrix，若某格原本为 0，就把该格所在整行和整列改为 0。</p>
+<p>必须原地修改，清零过程中新增的 0 不再传播。进阶要求 O(1) 额外空间。</p>
+<p><strong>样例</strong>　<code>matrix=[[1,0,3],[4,5,6]] → [[0,0,0],[4,0,6]]</code></p>
+<p><strong>题解 · 首行首列标记</strong></p>
+<p>先单独记录首行和首列原本是否含零。用首行和首列标记内部哪些列、行要清零。先处理内部，最后依据两个记录处理首行和首列。</p>
+<p><strong>样例解析</strong>　首行原本含零，首列原本没有零，因此左下角的 4 应保留。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(1)</p>
+<h3 id="54-螺旋矩阵"><a class="markdownIt-Anchor" href="#54-螺旋矩阵"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/spiral-matrix/">54. 螺旋矩阵</a></h3>
+<p><strong>题干</strong>　给定 m 行 n 列的矩阵 matrix，从左上角开始向右，沿顺时针方向一圈圈向内读取。</p>
+<p>返回包含全部 m×n 个元素的一维列表，每个位置只读一次。</p>
+<p><strong>样例</strong>　<code>matrix=[[1,2,3],[4,5,6]] → [1,2,3,6,5,4]</code></p>
+<p><strong>题解 · 边界收缩</strong></p>
+<p>维护上、下、左、右四条边界，每走完一条边就把它向内收一格。每次换方向前确认仍有剩余区域，避免最后一行或一列被重复访问。</p>
+<p><strong>样例解析</strong>　读完下边后上下边界已经交错，无须再向上读左边。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(1)</p>
+<h3 id="48-旋转图像"><a class="markdownIt-Anchor" href="#48-旋转图像"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/rotate-image/">48. 旋转图像</a></h3>
+<p><strong>题干</strong>　给定 n×n 的方阵 matrix，每格表示一个像素。将整幅图像顺时针旋转 90 度。</p>
+<p>必须直接修改原方阵，不能分配另一张同尺寸矩阵来完成旋转。</p>
+<p><strong>样例</strong>　<code>matrix=[[1,2],[3,4]] → [[3,1],[4,2]]</code></p>
+<p><strong>题解 · 转置与翻转</strong></p>
+<p>先沿主对角线交换对称元素，完成转置，再左右翻转每一行。原来的第一行就变成最右一列，且从上到下顺序正确。</p>
+<p><strong>样例解析</strong>　转置先得到 [[1,3],[2,4]]，再分别翻转两行就得到所求方向。</p>
+<p><strong>复杂度</strong>　时间 O(n²)　·　空间 O(1)</p>
+<h3 id="240-搜索二维矩阵-ii"><a class="markdownIt-Anchor" href="#240-搜索二维矩阵-ii"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/search-a-2d-matrix-ii/">240. 搜索二维矩阵 II</a></h3>
+<p><strong>题干</strong>　给定 m 行 n 列的整数矩阵 matrix 和整数 target，每行从左到右升序，每列从上到下升序。</p>
+<p>若任一位置等于 target 返回 true，否则返回 false。相邻两行的值域可以重叠。</p>
+<p><strong>样例</strong>　<code>matrix=[[1,4,7],[2,5,8]], target=5 → true</code></p>
+<p><strong>题解 · 阶梯搜索</strong></p>
+<p>从右上角开始。当前值过大，则同列下方更大，整列可排除，向左走。当前值过小，则同行左边更小，整行可排除，向下走。</p>
+<p><strong>样例解析</strong>　从 7 向左到 4，再向下到 5。按行拼接时 7 后面是 2，不能直接对整段二分。</p>
+<p><strong>复杂度</strong>　时间 O(m+n)　·　空间 O(1)</p>
+<h2 id="链表"><a class="markdownIt-Anchor" href="#链表"></a> 链表</h2>
+<h3 id="160-相交链表"><a class="markdownIt-Anchor" href="#160-相交链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/intersection-of-two-linked-lists/">160. 相交链表</a></h3>
+<p><strong>题干</strong>　给定两条无环单链表的头节点 headA 和 headB，若两条链在某处合流，返回首次共享的节点对象，否则返回 null。</p>
+<p>不能改变链表结构。数值相同的两个独立节点不算相交。</p>
+<p><strong>样例</strong>　<code>A=1→2→C, B=4→C, C=7→9 → 节点 C</code></p>
+<p><strong>题解 · 交换路线</strong></p>
+<p>两个指针分别走完各自链表后，换到另一条的头部。两种路线总长度相同，抵消了独有部分的长度差，最终在公共起点或空位置相遇。</p>
+<p><strong>样例解析</strong>　两条链独有部分分别长 2 和 1。交换路线后两个指针都走过这两段，长度差被抵消。</p>
+<p><strong>复杂度</strong>　时间 O(m+n)　·　空间 O(1)</p>
+<h3 id="206-反转链表"><a class="markdownIt-Anchor" href="#206-反转链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/reverse-linked-list/">206. 反转链表</a></h3>
+<p><strong>题干</strong>　给定单链表头节点 head，把节点之间的指向全部反转，返回反转后的头节点。</p>
+<p>空链表返回 null，只有一个节点时返回该节点本身。</p>
+<p><strong>样例</strong>　<code>head=[2,5,8] → [8,5,2]</code></p>
+<p><strong>题解 · 逐个反转</strong></p>
+<p>维护已反转部分的头和当前节点。先保存原后继，再让当前节点指向已反转部分，最后把两个指针向前推进。原后继必须在改连接前保存。</p>
+<p><strong>样例解析</strong>　处理 5 时先记住 8，再把 5 指向 2，否则会丢失尚未处理的链。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="234-回文链表"><a class="markdownIt-Anchor" href="#234-回文链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/palindrome-linked-list/">234. 回文链表</a></h3>
+<p><strong>题干</strong>　给定非空单链表的头节点 head，判断其节点值序列正读与反读是否完全相同，返回布尔值。</p>
+<p>进阶要求 O(n) 时间、O(1) 额外空间。</p>
+<p><strong>样例</strong>　<code>head=[1,3,8,3,1] → true</code></p>
+<p><strong>题解 · 折半比较</strong></p>
+<p>快慢指针定位中点，奇数长度跳过正中节点。反转后半段并与前半段逐项比较，比较结束后再反转回来，恢复原链表。</p>
+<p><strong>样例解析</strong>　跳过中心的 8，后半段 [3,1] 反转后与前半段 [1,3] 一致。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="141-环形链表"><a class="markdownIt-Anchor" href="#141-环形链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/linked-list-cycle/">141. 环形链表</a></h3>
+<p><strong>题干</strong>　给定单链表头节点 head，判断沿 next 指针前进是否会再次到达同一个节点，返回布尔值。</p>
+<p>测试说明中的 pos 表示尾节点所连位置，实际只传入 head。进阶要求常数空间。</p>
+<p><strong>样例</strong>　<code>head=[3,1,4], 尾节点连回下标 1 → true</code></p>
+<p><strong>题解 · 快慢指针</strong></p>
+<p>慢指针一次走一步，快指针走两步。若有环，进入环后快指针每轮追近一步，必定相遇。若快指针到达空位置，则无环。</p>
+<p><strong>样例解析</strong>　慢指针依次到 1、4，快指针到 4、4，第二轮在同一个 4 处相遇。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="142-环形链表-ii"><a class="markdownIt-Anchor" href="#142-环形链表-ii"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/linked-list-cycle-ii/">142. 环形链表 II</a></h3>
+<p><strong>题干</strong>　给定单链表头节点 head，若存在环，返回从头出发首次进入环的节点对象，否则返回 null。</p>
+<p>不得修改链表，尾节点连接位置不会作为参数传入。进阶要求常数空间。</p>
+<p><strong>样例</strong>　<code>head=[3,1,4], 尾节点连回下标 1 → 下标 1 的节点</code></p>
+<p><strong>题解 · 环入口定位</strong></p>
+<p>先让快指针每轮走两步、慢指针走一步。若快指针到达空位置就返回空。相遇后让一个指针回到链表头，另一个留在相遇点，改为每次各走一步。</p>
+<p>相遇时快指针比慢指针多走的距离，恰好等于慢指针走过的总距离，也是环长的整数倍。因此从相遇点再走一段与头部到入口等长的距离，恰好回到入口。</p>
+<p><strong>样例解析</strong>　首次相遇在值为 4 的节点。从 4 和头节点 3 各走一步，才会在环入口 1 相遇。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="21-合并两个有序链表"><a class="markdownIt-Anchor" href="#21-合并两个有序链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/merge-two-sorted-lists/">21. 合并两个有序链表</a></h3>
+<p><strong>题干</strong>　给定两条按非递减顺序排列的单链表 list1 和 list2，把原节点重新连接为一条非递减链表，返回新头。</p>
+<p>两条输入链表都可能为空，相同值的节点全部保留。</p>
+<p><strong>样例</strong>　<code>list1=[1,4], list2=[1,2,6] → [1,1,2,4,6]</code></p>
+<p><strong>题解 · 有序归并</strong></p>
+<p>用辅助头节点统一处理首项。每次取两条链表头部较小的节点接到结果尾部，推进对应指针。一条用完后直接接上另一条的剩余部分。</p>
+<p><strong>样例解析</strong>　两边当前最小值都为 1，先接哪一个都不影响有序性。</p>
+<p><strong>复杂度</strong>　时间 O(m+n)　·　空间 O(1)</p>
+<h3 id="2-两数相加"><a class="markdownIt-Anchor" href="#2-两数相加"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/add-two-numbers/">2. 两数相加</a></h3>
+<p><strong>题干</strong>　给定两条非空链表 l1 和 l2，每个节点存 0 到 9 的一位数字，个位排在链表头部。</p>
+<p>求两个非负整数之和，返回同样低位在前的链表。除数字 0 外，输入均无多余高位零。</p>
+<p><strong>样例</strong>　<code>l1=[9,9], l2=[1] → [0,0,1]</code></p>
+<p><strong>题解 · 逐位进位</strong></p>
+<p>从两个头部同步相加，缺位按零处理。每位总和包含上轮进位，个位写入结果，十位留给下一轮。两条链都结束时仍有进位就补一位。</p>
+<p><strong>样例解析</strong>　99 加 1 产生两次进位，两个输入节点耗尽后还要新增最高位 1。</p>
+<p><strong>复杂度</strong>　时间 O(m+n)　·　空间 O(1)</p>
+<h3 id="19-删除链表的倒数第-n-个结点"><a class="markdownIt-Anchor" href="#19-删除链表的倒数第-n-个结点"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/remove-nth-node-from-end-of-list/">19. 删除链表的倒数第 N 个结点</a></h3>
+<p><strong>题干</strong>　给定长度为 L 的单链表 head 和整数 n，满足 1 ≤ n ≤ L。从末节点算第 1 个，删除倒数第 n 个节点并返回新头。</p>
+<p>进阶要求只遍历一次。</p>
+<p><strong>样例</strong>　<code>head=[4,5,6], n=3 → [5,6]</code></p>
+<p><strong>题解 · 固定间距</strong></p>
+<p>在头部前放一个辅助节点，两指针从这里出发。快指针先走 n 步，再同步移动到快指针抵达末节点。此时慢指针恰在待删节点之前，绕过后继即可。</p>
+<p><strong>样例解析</strong>　快指针走 3 步后已到末节点，慢指针仍在辅助头，恰好可删除首节点。</p>
+<p><strong>复杂度</strong>　时间 O(L)　·　空间 O(1)</p>
+<h3 id="24-两两交换链表中的节点"><a class="markdownIt-Anchor" href="#24-两两交换链表中的节点"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/swap-nodes-in-pairs/">24. 两两交换链表中的节点</a></h3>
+<p><strong>题干</strong>　给定单链表 head，依次交换第 1 与第 2 个、第 3 与第 4 个节点，以此类推，返回新头。</p>
+<p>只能调整节点连接，不能交换节点值。落单的末节点保持不变。</p>
+<p><strong>样例</strong>　<code>head=[1,2,3,4,5] → [2,1,4,3,5]</code></p>
+<p><strong>题解 · 局部换链</strong></p>
+<p>记住上一对的尾部和本对之后的节点。把当前一对改接成第二个在前、第一个在后，再接回前后两段。原第一个节点成为下一轮的前驱。</p>
+<p><strong>样例解析</strong>　交换第二对后，第一对的尾节点 1 要指向 4，节点 3 则指向落单的 5。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="25-k-个一组翻转链表"><a class="markdownIt-Anchor" href="#25-k-个一组翻转链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/reverse-nodes-in-k-group/">25. K 个一组翻转链表</a></h3>
+<p><strong>题干</strong>　给定长度为 n 的链表 head 和正整数 k，1 ≤ k ≤ n。从头起按连续的 k 个节点分组，分别反转各组并返回新头。</p>
+<p>末尾不足 k 个节点的部分保持原顺序，不能只交换节点值。进阶要求 O(1) 额外空间。</p>
+<p><strong>样例</strong>　<code>head=[1,2,3,4,5], k=3 → [3,2,1,4,5]</code></p>
+<p><strong>题解 · 分组反转</strong></p>
+<p>每轮先找到组尾，找不到就结束。保存下一组起点，以它为初始后继反转当前组，再把前一组尾部接到新组头。原组头成为新的组尾。</p>
+<p><strong>样例解析</strong>　第一组原头 1 反转后直接接向 4。第二组仅有两个节点，因此不动。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="138-随机链表的复制"><a class="markdownIt-Anchor" href="#138-随机链表的复制"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/copy-list-with-random-pointer/">138. 随机链表的复制</a></h3>
+<p><strong>题干</strong>　给定链表 head，每个节点包含 val、后继 next 和可指向链表任一节点或 null 的 random。返回深拷贝的头节点。</p>
+<p>每个原节点都要有唯一的新节点与之对应，副本不能引用任何原节点。样例每项为 [值,随机目标下标]。</p>
+<p><strong>样例</strong>　<code>head=[[5,1],[5,0]] → 新链 [[5,1],[5,0]]</code></p>
+<p><strong>题解 · 节点映射</strong></p>
+<p>第一遍为每个原节点创建副本，按节点身份建立映射。第二遍查映射，分别设置副本的后继和随机指针。先建全节点，向后引用和自引用都能处理。</p>
+<p><strong>样例解析</strong>　两个值都为 5 的节点互相随机指向，若按值建立映射就会把它们合并。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h3 id="148-排序链表"><a class="markdownIt-Anchor" href="#148-排序链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/sort-list/">148. 排序链表</a></h3>
+<p><strong>题干</strong>　给定单链表头节点 head，按节点值非递减排序，返回排序后的头节点。</p>
+<p>空链表返回 null。进阶要求 O(n log n) 时间和 O(1) 额外空间。</p>
+<p><strong>样例</strong>　<code>head=[4,2,3,1] → [1,2,3,4]</code></p>
+<p><strong>题解 · 自底向上归并</strong></p>
+<p>用自底向上的归并排序。先合并相邻的单节点段，再合并长度为 2、4、8 的段。每轮切出两段，保存后续入口，合并后接回结果尾部，无需递归栈。</p>
+<p><strong>样例解析</strong>　第一轮得到 [2,4] 和 [1,3]，第二轮归并为完整有序链。每轮处理 n 个节点，段长逐轮翻倍。</p>
+<p><strong>复杂度</strong>　时间 O(n log n)　·　空间 O(1)</p>
+<h3 id="23-合并-k-个升序链表"><a class="markdownIt-Anchor" href="#23-合并-k-个升序链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/merge-k-sorted-lists/">23. 合并 K 个升序链表</a></h3>
+<p><strong>题干</strong>　给定数组 lists，包含 k 条按非递减顺序排列的单链表。将所有节点合并成一条非递减链表，返回头节点。</p>
+<p>数组可为空，单条链也可为空。没有任何节点时返回 null。</p>
+<p><strong>样例</strong>　<code>lists=[[1,5],[],[2,3]] → [1,2,3,5]</code></p>
+<p><strong>题解 · 小根堆</strong></p>
+<p>把每条非空链表的首节点放入小根堆。每次取出最小节点接到尾部，再把它的后继放入堆。每条链只需提供一个候选，因为后面的数不会更小。</p>
+<p><strong>样例解析</strong>　先取 1 并补入 5，此时最小候选变为 2。设 N 为全部节点数，初始化还需扫描 k 条链。</p>
+<p><strong>复杂度</strong>　时间 O(k+N log(k+1))　·　空间 O(k)</p>
+<h3 id="146-lru-缓存"><a class="markdownIt-Anchor" href="#146-lru-缓存"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/lru-cache/">146. LRU 缓存</a></h3>
+<p><strong>题干</strong>　设计容量为正整数 capacity 的 LRUCache。get(key) 在命中时返回值，未命中返回 −1。put(key,value) 新增或更新键值。</p>
+<p>命中读取和写入均算最近使用。超过容量时淘汰最久未使用的键，两种操作均要求平均 O(1) 时间。</p>
+<p><strong>样例</strong>　<code>容量 2，写入 (1,8)、(2,9)，读取 1，再写入 (3,7) → 再读 2 得 −1</code></p>
+<p><strong>题解 · 哈希表与双向链表</strong></p>
+<p>哈希表按键定位节点，双向链表按最近使用时间排列。读命中和更新都把节点移到头部，新增也放头部。超限时删除尾节点，并同步删除哈希表中的键。</p>
+<p><strong>样例解析</strong>　读取 1 会刷新它的位置，因此被淘汰的是 2。若只按插入顺序删除就会出错。</p>
+<p><strong>复杂度</strong>　时间 每次平均 O(1)　·　空间 O(capacity)</p>
+<h2 id="二叉树"><a class="markdownIt-Anchor" href="#二叉树"></a> 二叉树</h2>
+<h3 id="94-二叉树的中序遍历"><a class="markdownIt-Anchor" href="#94-二叉树的中序遍历"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/binary-tree-inorder-traversal/">94. 二叉树的中序遍历</a></h3>
+<p><strong>题干</strong>　给定二叉树根节点 root，返回按中序遍历得到的节点值列表。</p>
+<p>对任意一棵子树，先遍历左子树，再访问根，最后遍历右子树。空树返回空列表。进阶尝试迭代。</p>
+<p><strong>样例</strong>　<code>root=[1,null,3,2] → [1,2,3]</code></p>
+<p><strong>题解 · 显式栈</strong></p>
+<p>用栈保存还没访问的祖先。沿左孩子一路入栈，走到空位置后弹出栈顶并记录其值，再转向它的右子树。当前节点为空且栈空时结束。</p>
+<p><strong>样例解析</strong>　访问 1 后转向 3 的子树，须先访问 3 的左孩子 2。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="104-二叉树的最大深度"><a class="markdownIt-Anchor" href="#104-二叉树的最大深度"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/maximum-depth-of-binary-tree/">104. 二叉树的最大深度</a></h3>
+<p><strong>题干</strong>　给定二叉树根节点 root，求从根节点到最远叶节点的路径上共有多少个节点。</p>
+<p>叶节点没有左右孩子。空树深度为 0，单节点树深度为 1。</p>
+<p><strong>样例</strong>　<code>root=[1,2,3,null,4] → 3</code></p>
+<p><strong>题解 · 后序递归</strong></p>
+<p>空树深度为零。先分别求左右子树深度，取较大值再加一，新增的一层就是当前根节点。</p>
+<p><strong>样例解析</strong>　最长路径 1→2→4 有三层，虽然只有两条边，深度仍为 3。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="226-翻转二叉树"><a class="markdownIt-Anchor" href="#226-翻转二叉树"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/invert-binary-tree/">226. 翻转二叉树</a></h3>
+<p><strong>题干</strong>　给定二叉树根节点 root，将整棵树左右镜像翻转，返回翻转后的根。</p>
+<p>每个节点的左、右子树都要互换，空孩子也参与交换。</p>
+<p><strong>样例</strong>　<code>root=[1,2,3,4,null] → [1,3,2,null,null,null,4]</code></p>
+<p><strong>题解 · 递归交换</strong></p>
+<p>在每个非空节点交换左右孩子，再分别翻转两棵子树。只交换根的左右孩子会遗漏子树内部的镜像。</p>
+<p><strong>样例解析</strong>　节点 2 移到根的右侧，原来的左孩子 4 也要变成它的右孩子。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="101-对称二叉树"><a class="markdownIt-Anchor" href="#101-对称二叉树"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/symmetric-tree/">101. 对称二叉树</a></h3>
+<p><strong>题干</strong>　给定二叉树 root，判断它关于穿过根节点的竖直轴是否对称。</p>
+<p>镜像位置不仅要有相同的值，空节点的位置也要互相对应，返回 true 或 false。</p>
+<p><strong>样例</strong>　<code>root=[1,2,2,null,3,null,3] → false</code></p>
+<p><strong>题解 · 镜像比较</strong></p>
+<p>成对比较左右子树。两者都空就匹配，仅一个为空或值不同就失败。随后比较左树的左孩子与右树的右孩子，再比较内侧两个孩子。</p>
+<p><strong>样例解析</strong>　两个 3 都是右孩子，左侧的内孩子和右侧的内孩子无法配对。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="543-二叉树的直径"><a class="markdownIt-Anchor" href="#543-二叉树的直径"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/diameter-of-binary-tree/">543. 二叉树的直径</a></h3>
+<p><strong>题干</strong>　给定二叉树根节点 root，返回任意两个节点之间最长简单路径经过的边数。</p>
+<p>路径无需经过根节点，同一个节点不能重复经过，单节点树返回 0。</p>
+<p><strong>样例</strong>　<code>root=[1,2,3,4,5] → 3</code></p>
+<p><strong>题解 · 树高与直径</strong></p>
+<p>后序求以节点数计的左右高度。两者之和就是经过当前节点、连接两侧的最长边数，用它更新全局答案。返回给父节点时只能取较高一侧再加一。</p>
+<p><strong>样例解析</strong>　路径 4→2→1→3 含四个节点、三条边。计算根的候选时左高 2 加右高 1 即得 3。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="102-二叉树的层序遍历"><a class="markdownIt-Anchor" href="#102-二叉树的层序遍历"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/binary-tree-level-order-traversal/">102. 二叉树的层序遍历</a></h3>
+<p><strong>题干</strong>　给定二叉树 root，按从根到叶的方向逐层收集节点值，返回二维列表。</p>
+<p>每层单独构成一个列表，层内按从左到右排列，不为缺失的孩子补空值。</p>
+<p><strong>样例</strong>　<code>root=[1,2,3,null,5] → [[1],[2,3],[5]]</code></p>
+<p><strong>题解 · 广度优先</strong></p>
+<p>根先入队。每轮开始记下队列长度，只取出这么多节点，并依次把左右孩子加入队尾。新加入的节点自然留到下一层。</p>
+<p><strong>样例解析</strong>　第二轮开始队中只有 2、3。处理 2 时加入的 5 要留到下一轮。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(w)</p>
+<h3 id="108-将有序数组转换为二叉搜索树"><a class="markdownIt-Anchor" href="#108-将有序数组转换为二叉搜索树"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree/">108. 将有序数组转换为二叉搜索树</a></h3>
+<p><strong>题干</strong>　给定严格升序的整数数组 nums，用每个元素恰好一次构造一棵高度平衡的二叉搜索树，返回根节点。</p>
+<p>每个节点的左子树值均小于它，右子树值均大于它，两侧高度差至多为 1。任一合法树均可。</p>
+<p><strong>样例</strong>　<code>nums=[1,2,3,4] → [2,1,3,null,4]</code></p>
+<p><strong>题解 · 中点分治</strong></p>
+<p>选中间元素作根，左右区间递归构造左右子树。中点保证两边规模接近，数组有序保证两侧满足搜索树的大小关系。</p>
+<p><strong>样例解析</strong>　也可选 3 作为根。只传递左右边界可以避免反复复制子数组。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(log n)</p>
+<h3 id="98-验证二叉搜索树"><a class="markdownIt-Anchor" href="#98-验证二叉搜索树"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/validate-binary-search-tree/">98. 验证二叉搜索树</a></h3>
+<p><strong>题干</strong>　给定二叉树 root，判断整棵树是否为有效二叉搜索树。</p>
+<p>每个节点的全部左后代必须严格小于它，全部右后代必须严格大于它，不能有相等值。</p>
+<p><strong>样例</strong>　<code>root=[5,3,8,null,null,4,9] → false</code></p>
+<p><strong>题解 · 中序递增</strong></p>
+<p>中序遍历时保存上一个访问值。合法搜索树的中序序列严格递增，一旦当前值小于或等于前值就失败。这样能发现违反祖先约束的节点。</p>
+<p><strong>样例解析</strong>　4 虽比父节点 8 小，却处在 5 的右子树。中序读到 5 后又读到 4，暴露出错误。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="230-二叉搜索树中第-k-小的元素"><a class="markdownIt-Anchor" href="#230-二叉搜索树中第-k-小的元素"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/kth-smallest-element-in-a-bst/">230. 二叉搜索树中第 K 小的元素</a></h3>
+<p><strong>题干</strong>　给定二叉搜索树根节点 root 和有效整数 k，返回全部节点值按升序排列后的第 k 个值。</p>
+<p>排名从 1 开始。返回节点值，不需要返回节点对象。</p>
+<p><strong>样例</strong>　<code>root=[5,3,7,2,4], k=3 → 4</code></p>
+<p><strong>题解 · 中序提前停止</strong></p>
+<p>搜索树中序遍历天然有序。每当真正访问一个节点就计数一次，达到 k 立即停止，无需保存完整序列。</p>
+<p><strong>样例解析</strong>　前三个访问值是 2、3、4。只需走完初始左链和前 k 次访问所需的路径。</p>
+<p><strong>复杂度</strong>　时间 O(h+k)　·　空间 O(h)</p>
+<h3 id="199-二叉树的右视图"><a class="markdownIt-Anchor" href="#199-二叉树的右视图"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/binary-tree-right-side-view/">199. 二叉树的右视图</a></h3>
+<p><strong>题干</strong>　给定二叉树根节点 root，想象从树的右侧水平观察，按从上到下的顺序返回每层能看到的最右节点值。</p>
+<p>每个非空层只能输出一个值。空树返回空列表。</p>
+<p><strong>样例</strong>　<code>root=[1,2,3,4] → [1,3,4]</code></p>
+<p><strong>题解 · 按层取末项</strong></p>
+<p>按左后右的入队顺序做层序遍历，记录每层最后出队的节点。右子树较浅时，左子树的深层节点也可能被看见。</p>
+<p><strong>样例解析</strong>　第三层只有左子树中的 4，所以沿着右孩子一直走会漏掉它。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(w)</p>
+<h3 id="114-二叉树展开为链表"><a class="markdownIt-Anchor" href="#114-二叉树展开为链表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/">114. 二叉树展开为链表</a></h3>
+<p><strong>题干</strong>　给定二叉树 root，将原有节点原地展开成单向链。链的顺序必须等于原树的前序遍历，即根、左、右。</p>
+<p>沿 right 访问下一节点，所有 left 均为空。不能另建链表，进阶要求常数额外空间。</p>
+<p><strong>样例</strong>　<code>root=[1,2,5,3,4] → 右链 1→2→3→4→5</code></p>
+<p><strong>题解 · 前序重接</strong></p>
+<p>若有左子树，找到其中沿右指针走到的末节点，把原右子树挂到它的右侧。再将左子树移到当前节点右侧并清空左指针，沿新的右链继续。</p>
+<p><strong>样例解析</strong>　先把 5 接到 4 的右侧，再将 2 移至 1 的右侧，原右子树就不会在改指针时丢失。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="105-从前序与中序遍历序列构造二叉树"><a class="markdownIt-Anchor" href="#105-从前序与中序遍历序列构造二叉树"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/">105. 从前序与中序遍历序列构造二叉树</a></h3>
+<p><strong>题干</strong>　给定同一棵二叉树的前序数组 preorder 和中序数组 inorder，重建并返回这棵树的根。</p>
+<p>两个数组长度相同、元素互异且保证有效。前序顺序为根左右，中序顺序为左根右。</p>
+<p><strong>样例</strong>　<code>preorder=[3,1,2,5], inorder=[1,2,3,5] → [3,1,5,null,2]</code></p>
+<p><strong>题解 · 区间分治</strong></p>
+<p>前序首项确定根。用哈希表查它在中序中的位置，由此得到左子树大小，便能切分前序剩余部分。对两组区间递归处理，空区间对应空树。</p>
+<p><strong>样例解析</strong>　3 在中序左边有两个元素，因此前序中紧随 3 的 1、2 都归左子树。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h3 id="437-路径总和-iii"><a class="markdownIt-Anchor" href="#437-路径总和-iii"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/path-sum-iii/">437. 路径总和 III</a></h3>
+<p><strong>题干</strong>　给定二叉树 root 和整数 targetSum，统计节点值总和等于 targetSum 的非空向下路径条数。</p>
+<p>路径可从任意节点开始，在任意后代结束，每步必须从父节点到直接孩子。单节点也算，值可为负。</p>
+<p><strong>样例</strong>　<code>root=[1,1,1], targetSum=2 → 2</code></p>
+<p><strong>题解 · 前缀和与回溯</strong></p>
+<p>深度优先遍历时统计当前祖先链上的前缀和次数，预放一个零。当前和减目标值的出现次数就是新增答案。查完再登记，离开节点时撤销，避免把兄弟分支拼成路径。</p>
+<p><strong>样例解析</strong>　根到左孩子和根到右孩子各一条。处理完左子树若不撤销前缀记录，右侧可能误用左侧信息。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(h)</p>
+<h3 id="236-二叉树的最近公共祖先"><a class="markdownIt-Anchor" href="#236-二叉树的最近公共祖先"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/">236. 二叉树的最近公共祖先</a></h3>
+<p><strong>题干</strong>　给定二叉树 root 和其中两个不同节点 p、q，返回同时是它们祖先且深度最大的节点。</p>
+<p>两个节点均存在，节点也算自己的祖先。返回节点对象。</p>
+<p><strong>样例</strong>　<code>root=[3,5,1,6,2], p=5, q=2 → 节点 5</code></p>
+<p><strong>题解 · 后序汇总</strong></p>
+<p>递归遇到任一目标就返回它，空树返回空。若左右都返回了节点，说明目标在两侧，当前根就是答案。若仅一侧有结果，就向上传递该结果。</p>
+<p><strong>样例解析</strong>　5 本身是目标且包含另一个目标 2，因此在 5 处就能向上返回。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h3 id="124-二叉树中的最大路径和"><a class="markdownIt-Anchor" href="#124-二叉树中的最大路径和"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/binary-tree-maximum-path-sum/">124. 二叉树中的最大路径和</a></h3>
+<p><strong>题干</strong>　给定非空二叉树 root，求一条非空简单路径能取得的最大节点值之和。</p>
+<p>路径上相邻节点必须由边直接相连，可以先向上再向下，无须经过根。节点不可重复，允许只选一个节点。</p>
+<p><strong>样例</strong>　<code>root=[-10,9,20,null,null,15,7] → 42</code></p>
+<p><strong>题解 · 单边贡献</strong></p>
+<p>后序计算向下延伸一条链的最大贡献，负贡献舍弃。当前值加左右贡献可更新全局答案，向父节点却只能传当前值加较大一侧。全局初值用实际节点值，防止全负时选空路径。</p>
+<p><strong>样例解析</strong>　15→20→7 已使用 20 的两条子边，无法再接入父节点，否则会产生分叉。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(h)</p>
+<h2 id="图论"><a class="markdownIt-Anchor" href="#图论"></a> 图论</h2>
+<h3 id="200-岛屿数量"><a class="markdownIt-Anchor" href="#200-岛屿数量"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/number-of-islands/">200. 岛屿数量</a></h3>
+<p><strong>题干</strong>　给定 m×n 的字符网格 grid，字符 ‘1’ 代表陆地，‘0’ 代表水，网格之外全是水。</p>
+<p>上下左右相邻的陆地连成同一座岛，仅对角接触不相连。返回岛屿数量。</p>
+<p><strong>样例</strong>　<code>grid=[&quot;110&quot;,&quot;010&quot;,&quot;001&quot;]（按行简写） → 2</code></p>
+<p><strong>题解 · 连通分量</strong></p>
+<p>逐格扫描，遇到未访问陆地就计数一次，再从该格出发遍历并标记整片相连陆地。之后扫描到同一岛的其他格子时直接跳过。</p>
+<p><strong>样例解析</strong>　右下角只与中心陆地斜向接触，因此单独算一座岛。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(mn)</p>
+<h3 id="994-腐烂的橘子"><a class="markdownIt-Anchor" href="#994-腐烂的橘子"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/rotting-oranges/">994. 腐烂的橘子</a></h3>
+<p><strong>题干</strong>　给定 m×n 网格 grid，0 表示空格，1 表示新鲜橘子，2 表示腐烂橘子。每分钟开始时已腐烂的橘子会感染四邻的新鲜橘子。</p>
+<p>返回不再有新鲜橘子的最少分钟数。无法全部感染返回 −1，最初就没有新鲜橘子返回 0。</p>
+<p><strong>样例</strong>　<code>grid=[[2,1,1,1,2]] → 2</code></p>
+<p><strong>题解 · 多源广度优先</strong></p>
+<p>把所有初始腐烂橘子一起入队，按层扩散，每层代表一分钟。新鲜橘子入队时立即标记并减少剩余数。起初没有新鲜橘子返回 0，队空仍有剩余就无解。</p>
+<p><strong>样例解析</strong>　两端同时扩散，第一分钟感染两侧，第二分钟到达正中。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(mn)</p>
+<h3 id="207-课程表"><a class="markdownIt-Anchor" href="#207-课程表"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/course-schedule/">207. 课程表</a></h3>
+<p><strong>题干</strong>　有 numCourses 门课，编号从 0 到 numCourses−1。prerequisites 中的 [a,b] 表示学习 a 前必须先完成 b。</p>
+<p>所有先修条件都要满足，判断能否修完全部课程，只返回布尔值。</p>
+<p><strong>样例</strong>　<code>numCourses=3, prerequisites=[[1,0],[2,1],[0,2]] → false</code></p>
+<p><strong>题解 · 拓扑排序</strong></p>
+<p>从先修课向后续课连边，统计各课入度。先学所有入度为零的课，每学完一门就减少后续课的入度。最终处理数少于总数，说明存在循环依赖。</p>
+<p><strong>样例解析</strong>　每门课都有一个未完成的前置条件，初始队列为空。设 V 为课程数、E 为先修关系数。</p>
+<p><strong>复杂度</strong>　时间 O(V+E)　·　空间 O(V+E)</p>
+<h3 id="208-实现-trie前缀树"><a class="markdownIt-Anchor" href="#208-实现-trie前缀树"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/implement-trie-prefix-tree/">208. 实现 Trie（前缀树）</a></h3>
+<p><strong>题干</strong>　设计初始为空的 Trie，支持 insert(word) 插入、search(word) 查询完整词和 startsWith(prefix) 查询是否有词以该前缀开头。</p>
+<p>输入仅含小写英文字母，两个查询均返回布尔值，重复插入同一个词仍应能查到。</p>
+<p><strong>样例</strong>　<code>插入 apple，查询完整词 app，再查询前缀 app → false, true</code></p>
+<p><strong>题解 · 前缀树</strong></p>
+<p>每条边代表一个字母，公共前缀共享路径。插入时补齐路径并标记词尾。前缀查询只需走完路径，完整单词查询还必须命中词尾标记。</p>
+<p><strong>样例解析</strong>　走到第二个 p 时路径存在，但尚未标为词尾。设 L 为当前输入长度，S 为全部已建节点数。</p>
+<p><strong>复杂度</strong>　时间 每次 O(L)　·　空间 O(S)</p>
+<h2 id="回溯"><a class="markdownIt-Anchor" href="#回溯"></a> 回溯</h2>
+<h3 id="46-全排列"><a class="markdownIt-Anchor" href="#46-全排列"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/permutations/">46. 全排列</a></h3>
+<p><strong>题干</strong>　给定元素互不相同的整数数组 nums，返回由这些元素组成的全部排列。</p>
+<p>每个排列必须使用所有元素且各用一次，排列内部顺序不同视为不同答案，列表顺序不限。</p>
+<p><strong>样例</strong>　<code>nums=[1,2] → [[1,2],[2,1]]</code></p>
+<p><strong>题解 · 排列回溯</strong></p>
+<p>每一层决定一个位置，依次尝试尚未使用的数。选中后标记并进入下一层，填满时保存一份排列。返回时撤销标记，让其他分支也能选它。</p>
+<p><strong>样例解析</strong>　第一位有两种选择，选定后第二位只剩一种。长度 n 共有 n! 个结果，每个结果需复制 n 项。</p>
+<p><strong>复杂度</strong>　时间 O(n·n!)　·　空间 O(n)</p>
+<h3 id="78-子集"><a class="markdownIt-Anchor" href="#78-子集"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/subsets/">78. 子集</a></h3>
+<p><strong>题干</strong>　给定互不相同的整数数组 nums，返回它的全部子集，包括空集和全集。</p>
+<p>每个元素可选或不选，顺序不同的同一子集只能出现一次，结果顺序不限。</p>
+<p><strong>样例</strong>　<code>nums=[2,5] → [[],[2],[2,5],[5]]</code></p>
+<p><strong>题解 · 递增下标</strong></p>
+<p>每进入一层就保存当前集合，然后只从上次选择位置之后继续挑选。下标始终递增，同一组数就不会因选择顺序不同而重复。</p>
+<p><strong>样例解析</strong>　选 5 后不能再回头选 2，这样 [5,2] 就不会与 [2,5] 重复。</p>
+<p><strong>复杂度</strong>　时间 O(n·2ⁿ)　·　空间 O(n)</p>
+<h3 id="17-电话号码的字母组合"><a class="markdownIt-Anchor" href="#17-电话号码的字母组合"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/letter-combinations-of-a-phone-number/">17. 电话号码的字母组合</a></h3>
+<p><strong>题干</strong>　给定由数字 2 到 9 组成的字符串 digits，按电话键盘映射为每一位选择一个字母，按原位次拼接，返回所有可能的字符串。</p>
+<p>2 到 9 分别对应 abc、def、ghi、jkl、mno、pqrs、tuv、wxyz，结果顺序不限。</p>
+<p><strong>样例</strong>　<code>digits=&quot;23&quot; → [&quot;ad&quot;,&quot;ae&quot;,&quot;af&quot;,&quot;bd&quot;,&quot;be&quot;,&quot;bf&quot;,&quot;cd&quot;,&quot;ce&quot;,&quot;cf&quot;]</code></p>
+<p><strong>题解 · 分层枚举</strong></p>
+<p>从第一位开始，逐个尝试本位对应的字母，每选一个就把它追加到当前路径，再处理下一位。所有位置都选好后保存一份字符串。回到上一层时移除刚选的字母，继续尝试其他选项。</p>
+<p><strong>样例解析</strong>　第一位和第二位各有三种选择，共九种。设 P 为总组合数，n 为数字串长度。</p>
+<p><strong>复杂度</strong>　时间 O(nP)　·　空间 O(n)</p>
+<h3 id="39-组合总和"><a class="markdownIt-Anchor" href="#39-组合总和"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/combination-sum/">39. 组合总和</a></h3>
+<p><strong>题干</strong>　给定互异正整数数组 candidates 和正整数 target，返回所有元素和等于 target 的组合。</p>
+<p>每个候选数可以使用任意次，只有选取次数不同才算不同组合。无解返回空列表。</p>
+<p><strong>样例</strong>　<code>candidates=[2,3,5], target=7 → [[2,2,3],[2,5]]</code></p>
+<p><strong>题解 · 可重复选择</strong></p>
+<p>排序后维护剩余目标。选一个数后，下一层仍可从它开始，既允许重复又避免逆序组合。剩余为零时记录，候选已超过剩余值时结束本层。</p>
+<p><strong>样例解析</strong>　选 2 后仍可继续选 2，但选 3 后不能回头选 2。设 d 为目标除以最小候选值向下取整，B 为递归访问次数，R 为输出元素总数。 采用原地下标枚举，每层遇到过大候选直接停止。</p>
+<p><strong>复杂度</strong>　时间 O(n log n+B+R)　·　空间 O(d+log n)</p>
+<h3 id="22-括号生成"><a class="markdownIt-Anchor" href="#22-括号生成"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/generate-parentheses/">22. 括号生成</a></h3>
+<p><strong>题干</strong>　给定正整数 n，生成所有由 n 个左圆括号和 n 个右圆括号组成的合法字符串。</p>
+<p>每个前缀中右括号数不得超过左括号数。要求返回全部不同结果，顺序不限。</p>
+<p><strong>样例</strong>　<code>n=2 → [&quot;(())&quot;,&quot;()()&quot;]</code></p>
+<p><strong>题解 · 前缀约束</strong></p>
+<p>记录已用左右括号数。左括号还未用满时可添左括号，右括号数少于左括号数时才可添右括号。这样每个前缀都合法，用满两类括号即保存。</p>
+<p><strong>样例解析</strong>　第一个位置只能填左括号，第二个位置才有两种选择。设 Cₙ 为合法串数量，即第 n 个卡特兰数。</p>
+<p><strong>复杂度</strong>　时间 O(nCₙ)　·　空间 O(n)</p>
+<h3 id="79-单词搜索"><a class="markdownIt-Anchor" href="#79-单词搜索"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/word-search/">79. 单词搜索</a></h3>
+<p><strong>题干</strong>　给定 m×n 字符矩阵 board 和非空单词 word，判断能否从任意格出发，依次走过拼出 word 的路径。</p>
+<p>每步只能移动到上下左右相邻格，区分大小写，同一条路径中不能重复使用同一个格子。</p>
+<p><strong>样例</strong>　<code>board=[[&quot;A&quot;,&quot;B&quot;],[&quot;C&quot;,&quot;D&quot;]], word=&quot;ABA&quot; → false</code></p>
+<p><strong>题解 · 路径回溯</strong></p>
+<p>从每个匹配首字母的位置出发，逐层匹配下一个字符。临时标记当前格，尝试四邻，退回时恢复标记。限制只作用于当前路径，其他起点仍能使用该格。</p>
+<p><strong>样例解析</strong>　走完 A→B 后唯一的 A 已用过，不能折返。设 L 为单词长度，原地标记后每步至多有三个非回头方向。</p>
+<p><strong>复杂度</strong>　时间 O(mn·3ᴸ)　·　空间 O(L)</p>
+<h3 id="131-分割回文串"><a class="markdownIt-Anchor" href="#131-分割回文串"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/palindrome-partitioning/">131. 分割回文串</a></h3>
+<p><strong>题干</strong>　给定非空字符串 s，在相邻字符之间选择若干切点，把 s 完整分为若干非空回文子串。</p>
+<p>每段正读反读必须相同，列出全部不同切法。若整串回文，也允许完全不切。</p>
+<p><strong>样例</strong>　<code>s=&quot;aab&quot; → [[&quot;a&quot;,&quot;a&quot;,&quot;b&quot;],[&quot;aa&quot;,&quot;b&quot;]]</code></p>
+<p><strong>题解 · 回文预处理</strong></p>
+<p>先从短到长判断各区间是否回文，条件是两端相同且内部回文，长度一或二单独处理。随后从未切部分的起点枚举终点，只对回文段继续递归。</p>
+<p><strong>样例解析</strong>　首段可以取 a 或 aa，却不能取 aab。最坏时所有字符相同，每个间隙都可独立决定切或不切。</p>
+<p><strong>复杂度</strong>　时间 O(n·2ⁿ)　·　空间 O(n²)</p>
+<h3 id="51-n-皇后"><a class="markdownIt-Anchor" href="#51-n-皇后"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/n-queens/">51. N 皇后</a></h3>
+<p><strong>题干</strong>　给定正整数 n，在 n×n 棋盘上放置 n 个皇后，使任意两个都不同行、不同列且不在同一条斜线上。</p>
+<p>返回全部合法棋盘。每个棋盘用 n 个长度为 n 的字符串表示，Q 是皇后，点号是空位。</p>
+<p><strong>样例</strong>　<code>n=4 → [[&quot;.Q..&quot;,&quot;...Q&quot;,&quot;Q...&quot;,&quot;..Q.&quot;],[&quot;..Q.&quot;,&quot;Q...&quot;,&quot;...Q&quot;,&quot;.Q..&quot;]]</code></p>
+<p><strong>题解 · 斜线约束</strong></p>
+<p>逐行放一个皇后。用三个布尔标记表记录占用的列、行列之差、行列之和，后两者分别标识两个方向的斜线。尝试下一行后撤销占用，放满时保存棋盘。</p>
+<p><strong>样例解析</strong>　第一组解逐行列号为 1、3、0、2，列号及两种斜线编号各自都无重复。设 P 为解数，逐层枚举全部列时给出宽松上界。</p>
+<p><strong>复杂度</strong>　时间 O(n·n!+Pn²)　·　空间 O(n²)</p>
+<h2 id="二分查找"><a class="markdownIt-Anchor" href="#二分查找"></a> 二分查找</h2>
+<h3 id="35-搜索插入位置"><a class="markdownIt-Anchor" href="#35-搜索插入位置"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/search-insert-position/">35. 搜索插入位置</a></h3>
+<p><strong>题干</strong>　给定严格递增的整数数组 nums 和整数 target。若存在目标，返回下标，否则返回将它插入后仍保持升序的位置。</p>
+<p>允许插在数组开头或末尾，时间复杂度必须为 O(log n)。</p>
+<p><strong>样例</strong>　<code>nums=[1,4,8], target=5 → 2</code></p>
+<p><strong>题解 · 查找下界</strong></p>
+<p>查找第一个大于等于目标的位置。中点值偏小则排除中点及左边，否则保留中点作为候选，继续向左找。全部偏小时插入位置就是数组长度。</p>
+<p><strong>样例解析</strong>　第一个不小于 5 的元素是 8，插在它之前即可。</p>
+<p><strong>复杂度</strong>　时间 O(log n)　·　空间 O(1)</p>
+<h3 id="74-搜索二维矩阵"><a class="markdownIt-Anchor" href="#74-搜索二维矩阵"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/search-a-2d-matrix/">74. 搜索二维矩阵</a></h3>
+<p><strong>题干</strong>　给定 m×n 整数矩阵 matrix 和整数 target。每行非递减，从第二行开始每行首项严格大于上一行末项。</p>
+<p>判断 target 是否存在，要求 O(log(mn)) 时间。</p>
+<p><strong>样例</strong>　<code>matrix=[[1,3,5],[7,8,10]], target=7 → true</code></p>
+<p><strong>题解 · 虚拟展开</strong></p>
+<p>矩阵逐行拼接后整体有序，可以直接二分虚拟的一维下标。下标除以列数的整数商是行号，余数是列号，无须真的展开矩阵。</p>
+<p><strong>样例解析</strong>　虚拟下标 3 除以列数 3，商 1 余 0，对应第二行第一列。</p>
+<p><strong>复杂度</strong>　时间 O(log(mn))　·　空间 O(1)</p>
+<h3 id="34-在排序数组中查找元素的第一个和最后一个位置"><a class="markdownIt-Anchor" href="#34-在排序数组中查找元素的第一个和最后一个位置"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/">34. 在排序数组中查找元素的第一个和最后一个位置</a></h3>
+<p><strong>题干</strong>　给定非递减整数数组 nums 和目标 target，返回目标第一次与最后一次出现的下标组成的数组。</p>
+<p>若没有目标或输入为空，返回 [-1,-1]。要求 O(log n) 时间。</p>
+<p><strong>样例</strong>　<code>nums=[1,2,2,2,5], target=2 → [1,3]</code></p>
+<p><strong>题解 · 两次二分</strong></p>
+<p>二分找首个大于等于目标的位置，再找首个严格大于目标的位置。检查第一处确实等于目标后，把第二处减一作为右端点。</p>
+<p><strong>样例解析</strong>　第一个大于等于 2 的位置是 1，第一个严格大于 2 的位置是 4，故最后一次出现于 3。</p>
+<p><strong>复杂度</strong>　时间 O(log n)　·　空间 O(1)</p>
+<h3 id="33-搜索旋转排序数组"><a class="markdownIt-Anchor" href="#33-搜索旋转排序数组"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/search-in-rotated-sorted-array/">33. 搜索旋转排序数组</a></h3>
+<p><strong>题干</strong>　给定由互异升序整数数组循环移位得到的 nums，以及整数 target。数组也可能未移位。</p>
+<p>返回目标在当前数组中的下标，找不到返回 −1。要求 O(log n) 时间。</p>
+<p><strong>样例</strong>　<code>nums=[6,8,1,3,5], target=8 → 1</code></p>
+<p><strong>题解 · 有序半区</strong></p>
+<p>每次先判断中点是否命中。左右两半至少有一半有序，用端点判断目标是否在有序半边的值域中。若在就搜索这半边，否则搜索另一半。</p>
+<p><strong>样例解析</strong>　中点为 1，右段 [1,3,5] 有序但不包含 8，因此转到左段。</p>
+<p><strong>复杂度</strong>　时间 O(log n)　·　空间 O(1)</p>
+<h3 id="153-寻找旋转排序数组中的最小值"><a class="markdownIt-Anchor" href="#153-寻找旋转排序数组中的最小值"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/">153. 寻找旋转排序数组中的最小值</a></h3>
+<p><strong>题干</strong>　给定非空数组 nums，它由严格递增的互异整数循环移位得到，也可能仍保持升序。</p>
+<p>返回数组中的最小元素值，要求 O(log n) 时间。</p>
+<p><strong>样例</strong>　<code>nums=[5,7,1,2,3] → 1</code></p>
+<p><strong>题解 · 右端比较</strong></p>
+<p>比较中点与右端。中点更大说明最小值在中点右侧，否则最小值在左侧或恰好为中点。后一种情况必须保留中点，直到区间只剩一个数。</p>
+<p><strong>样例解析</strong>　第一轮中点值 1 小于右端值 3，中点可能恰好是答案，不能直接排除。</p>
+<p><strong>复杂度</strong>　时间 O(log n)　·　空间 O(1)</p>
+<h3 id="4-寻找两个正序数组的中位数"><a class="markdownIt-Anchor" href="#4-寻找两个正序数组的中位数"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/median-of-two-sorted-arrays/">4. 寻找两个正序数组的中位数</a></h3>
+<p><strong>题干</strong>　给定长度分别为 m 和 n 的非递减数组 nums1、nums2，两者不同时为空。返回合并序列的中位数。</p>
+<p>总长度为奇数取中央值，偶数取中间两个值的平均数。总时间要求 O(log(m+n))。</p>
+<p><strong>样例</strong>　<code>nums1=[1,4], nums2=[2,3] → 2.5</code></p>
+<p><strong>题解 · 有序分割</strong></p>
+<p>在较短数组中二分选入左半的元素个数。两数组合计选入总长度的一半向上取整个元素，短数组的切口一旦确定，长数组的切口也就确定。</p>
+<p>若短数组左半最大值大于长数组右半最小值，说明短数组选多了，切口左移。若长数组左半最大值大于短数组右半最小值，切口右移。空的左半按负无穷处理，空的右半按正无穷处理。</p>
+<p>当两项检查均通过时，左半所有值都不大于右半任何值。奇数长度取左半最大值，偶数长度取它和右半最小值的平均。</p>
+<p><strong>样例解析</strong>　两边各切出一项，左半为 1、2，右半为 4、3。最大左值 2 不超过最小右值 3，两者均值即答案。</p>
+<p><strong>复杂度</strong>　时间 O(log(min(m,n)+2))　·　空间 O(1)</p>
+<h2 id="栈"><a class="markdownIt-Anchor" href="#栈"></a> 栈</h2>
+<h3 id="20-有效的括号"><a class="markdownIt-Anchor" href="#20-有效的括号"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/valid-parentheses/">20. 有效的括号</a></h3>
+<p><strong>题干</strong>　给定仅含 ()、[]、{} 六种字符的字符串 s，判断所有括号能否按类型正确配对。</p>
+<p>每个右括号必须匹配最近一个尚未配对的左括号，结束时不能留下未配对的括号。</p>
+<p><strong>样例</strong>　<code>s=&quot;([)]&quot; → false</code></p>
+<p><strong>题解 · 配对栈</strong></p>
+<p>遇到左括号就压入它期待的右括号。遇到右括号时必须与栈顶一致，若栈空或类型不符立即失败。扫描完还要检查栈是否为空。</p>
+<p><strong>样例解析</strong>　虽然每种括号的左右数量相同，但读到 ) 时最近的左括号是 [，类型冲突。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(n)</p>
+<h3 id="155-最小栈"><a class="markdownIt-Anchor" href="#155-最小栈"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/min-stack/">155. 最小栈</a></h3>
+<p><strong>题干</strong>　设计初始为空的 MinStack，支持 push(val) 压入整数、pop() 删除栈顶、top() 读取栈顶和 getMin() 读取栈内最小值。</p>
+<p>所有操作都必须在 O(1) 时间内完成。调用后三种操作时保证栈非空。</p>
+<p><strong>样例</strong>　<code>依次压入 2、1、1，弹出一次，读取最小值 → 1</code></p>
+<p><strong>题解 · 同步最小值</strong></p>
+<p>每个栈元素同时保存自身值和截至这一层的最小值。压入时与此前最小值比较，弹出时旧最小值自然恢复，连续出现多个相同最小值也能正确处理。</p>
+<p><strong>样例解析</strong>　若辅助结构只在出现严格更小的值时才记录，却每次弹出最小值就删除记录，会漏掉另一个 1。</p>
+<p><strong>复杂度</strong>　时间 每次 O(1)　·　空间 O(n)</p>
+<h3 id="394-字符串解码"><a class="markdownIt-Anchor" href="#394-字符串解码"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/decode-string/">394. 字符串解码</a></h3>
+<p><strong>题干</strong>　给定编码字符串 s，格式 k[片段] 表示将方括号中的内容连续重复正整数 k 次。片段可以嵌套，普通字母直接保留。</p>
+<p>输入保证合法，数字只表示重复次数，可能有多位。返回完整解码字符串。</p>
+<p><strong>样例</strong>　<code>s=&quot;x2[a3[b]]&quot; → &quot;xabbbabbb&quot;</code></p>
+<p><strong>题解 · 嵌套栈</strong></p>
+<p>逐位累积多位数字。遇到左括号，保存外层文本和次数，开始构建内层文本。遇到右括号，取回外层并拼上重复的内层。</p>
+<p><strong>样例解析</strong>　先把 3[b] 解为 bbb，再复制两次 abbb，前缀 x 只出现一次。设 L 为输出长度，d 为最大嵌套深度，按每层使用独立可追加缓冲区计算。</p>
+<p><strong>复杂度</strong>　时间 O(n+(d+1)L)　·　空间 O(n+L)</p>
+<h3 id="739-每日温度"><a class="markdownIt-Anchor" href="#739-每日温度"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/daily-temperatures/">739. 每日温度</a></h3>
+<p><strong>题干</strong>　给定整数数组 temperatures，每项代表一天的气温。对每一天，求还要过多少天才会首次遇到严格更高的气温。</p>
+<p>返回同长度数组，未来没有更高气温的位置填 0。</p>
+<p><strong>样例</strong>　<code>temperatures=[20,20,18,22,21] → [3,2,1,0,0]</code></p>
+<p><strong>题解 · 单调栈</strong></p>
+<p>栈里放尚未找到答案的日期下标，温度从栈底到栈顶不升。新温度高于栈顶时连续弹出，以下标差填答案。相等时继续等待。</p>
+<p><strong>样例解析</strong>　前两天温度相等，均需等到第 4 天。每个日期最多压栈、弹栈一次。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(n)</p>
+<h3 id="84-柱状图中最大的矩形"><a class="markdownIt-Anchor" href="#84-柱状图中最大的矩形"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/largest-rectangle-in-histogram/">84. 柱状图中最大的矩形</a></h3>
+<p><strong>题干</strong>　给定非负整数数组 heights，对应一排紧挨着、宽度均为 1 的柱子。找出完全被柱状图覆盖的最大轴对齐矩形，返回面积。</p>
+<p>矩形必须横跨连续柱子，高度不能超过所选区间中最矮的柱子。</p>
+<p><strong>样例</strong>　<code>heights=[2,1,4,5,1] → 8</code></p>
+<p><strong>题解 · 单调栈</strong></p>
+<p>维护高度严格递增的下标栈。遇到不高于栈顶的柱子就弹出，以弹出高度计算面积，宽度为当前下标减新栈顶下标再减一，空栈按 −1 算。等高时让后者继承宽度，末尾补零完成结算。每次弹出后，新栈顶对应左侧第一根更矮的柱子，两个边界之间的柱子都能支撑弹出的高度。</p>
+<p><strong>样例解析</strong>　遇到末尾的 1 时，先结算高 5 宽 1，再结算高 4 宽 2。后者面积为 8。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(n)</p>
+<h2 id="堆"><a class="markdownIt-Anchor" href="#堆"></a> 堆</h2>
+<h3 id="215-数组中的第-k-个最大元素"><a class="markdownIt-Anchor" href="#215-数组中的第-k-个最大元素"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/kth-largest-element-in-an-array/">215. 数组中的第 K 个最大元素</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums 和整数 k，满足 1 ≤ k ≤ nums.length。返回把数组按从大到小排列后，排在第 k 位的元素值。</p>
+<p>排名从 1 开始，重复值分别占据名次，不能先去重。必须设计时间复杂度为 O(n) 的算法。</p>
+<p><strong>样例</strong>　<code>nums=[7,3,7,5,2,5], k=3 → 5</code></p>
+<p><strong>题解 · 中位数的中位数</strong></p>
+<p>先把问题改成确定名次区间。选一个基准，将元素原地分成大于、等于、小于基准的三段。设前两段分别有 a、b 项。若 k 不超过 a，就进入较大段。若 k 在 a+1 到 a+b 之间，直接返回基准。否则进入较小段，寻找其中第 k−a−b 大的值。</p>
+<p>如何保证最坏线性时间？把当前数组每五项分成一组，最后不足五项也单独成组。组内排序，把各组中位数依次换到数组前部，递归选出这些中位数的中位数作为基准。元素很少时直接排好取值。</p>
+<p>至少约一半的组中位数不小于基准，每个这样的完整组至少有三个数不小于基准。另一方向同理。因此除常数项外，下一轮至多保留 70% 的元素。找基准处理约 20%，两部分规模合计至多约 90%，各层线性工作量按几何级数递减。原地分组只需额外保留递归栈。</p>
+<p>随机快速选择更常用，期望时间为 O(n)，连续选到极端基准时最坏为 O(n²)。这里使用确定性选取来满足更严格的保证。</p>
+<p><strong>样例解析</strong>　降序为 [7,7,5,5,3,2]。若基准为 5，则有两个更大值和两个相等值，第 3、4 名都是 5。去重会错误地得到 3。</p>
+<p><strong>复杂度</strong>　时间 最坏 O(n)　·　空间 O(log n)</p>
+<h3 id="347-前-k-个高频元素"><a class="markdownIt-Anchor" href="#347-前-k-个高频元素"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/top-k-frequent-elements/">347. 前 K 个高频元素</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums 和正整数 k，返回出现频率最高的 k 个不同整数。</p>
+<p>结果集合保证唯一，顺序不限。进阶要求时间复杂度优于 O(n log n)。</p>
+<p><strong>样例</strong>　<code>nums=[4,4,4,9,9,1], k=2 → [4,9]</code></p>
+<p><strong>题解 · 频率桶</strong></p>
+<p>用哈希表计数，再按出现次数分桶。最高频次不超过数组长度，因此从高频桶向下收集到 k 个值即可，平均线性时间完成。</p>
+<p><strong>样例解析</strong>　频率 3 的桶放 4，频率 2 的桶放 9。只需取出这两个数，无须给全部不同值排序。</p>
+<p><strong>复杂度</strong>　时间 平均 O(n)　·　空间 O(n)</p>
+<h3 id="295-数据流的中位数"><a class="markdownIt-Anchor" href="#295-数据流的中位数"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/find-median-from-data-stream/">295. 数据流的中位数</a></h3>
+<p><strong>题干</strong>　设计 MedianFinder，初始没有数据。addNum(num) 加入一个整数，findMedian() 返回目前全部数据的中位数。</p>
+<p>奇数个数据取排序后的中央值，偶数个取中央两值的平均。查询时至少有一个数，重复值全部计入。</p>
+<p><strong>样例</strong>　<code>加入 1、8，查询，再加入 3 并查询 → 4.5, 3</code></p>
+<p><strong>题解 · 双堆</strong></p>
+<p>先将新数加入左侧大根堆，再把左堆最大值移入右侧小根堆。若此时右堆元素更多，就把右堆最小值移回左堆。这样左堆所有值都不超过右堆，且左堆至多多出一项。</p>
+<p>两堆等大时，中间两项恰好是两个堆顶，返回它们的均值。否则左堆堆顶就是中位数。</p>
+<p><strong>样例解析</strong>　第三次插入后左堆可存 1、3，右堆存 8。左堆多一个元素，堆顶 3 就是中央值。</p>
+<p><strong>复杂度</strong>　时间 插入 O(log n)，查询 O(1)　·　空间 O(n)</p>
+<h2 id="贪心算法"><a class="markdownIt-Anchor" href="#贪心算法"></a> 贪心算法</h2>
+<h3 id="121-买卖股票的最佳时机"><a class="markdownIt-Anchor" href="#121-买卖股票的最佳时机"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/">121. 买卖股票的最佳时机</a></h3>
+<p><strong>题干</strong>　给定整数数组 prices，其中第 i 项是第 i 天的股价。最多完成一次交易，必须先买一股，再在之后的某一天卖出。</p>
+<p>返回最大利润。可以不交易，不能先卖后买。</p>
+<p><strong>样例</strong>　<code>prices=[9,2,6,1,4] → 4</code></p>
+<p><strong>题解 · 历史最低价</strong></p>
+<p>把每天看作卖出日，维护此前最低买价。当日价格减去此前最低价就是这天能得到的最大利润。用零初始化答案，逐日取最大值。</p>
+<p><strong>样例解析</strong>　在 2 买入、6 卖出获利 4。价格 1 出现在 6 之后，不能用它计算出利润 5。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="55-跳跃游戏"><a class="markdownIt-Anchor" href="#55-跳跃游戏"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/jump-game/">55. 跳跃游戏</a></h3>
+<p><strong>题干</strong>　给定非空非负整数数组 nums，从下标 0 出发。位于 i 时可以向右跳不超过 nums[i] 的距离。</p>
+<p>判断能否到达最后一个下标。只有一个元素时已经到达。</p>
+<p><strong>样例</strong>　<code>nums=[2,1,0,3] → false</code></p>
+<p><strong>题解 · 最远可达范围</strong></p>
+<p>维护当前能覆盖的最远下标。只在可达位置尝试用当前位置加跳力扩大范围。遇到超出范围的下标说明中间断开，覆盖末尾即可成功。</p>
+<p><strong>样例解析</strong>　前两个位置最远都只能到下标 2，而那里跳力为 0，无法利用末项的 3。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="45-跳跃游戏-ii"><a class="markdownIt-Anchor" href="#45-跳跃游戏-ii"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/jump-game-ii/">45. 跳跃游戏 II</a></h3>
+<p><strong>题干</strong>　给定非空非负整数数组 nums，从下标 0 出发，每次可向右跳任意不超过当前位置数值的正整数步，不能跳出数组。</p>
+<p>保证可以到达最后一个下标，返回到达它的最少跳跃次数。起点就是终点时返回 0。</p>
+<p><strong>样例</strong>　<code>nums=[2,3,1,1,4] → 2</code></p>
+<p><strong>题解 · 分层贪心</strong></p>
+<p>把相同跳数能到达的位置看成一层。扫描本层时累计下一层最远边界，走到本层末尾才把跳数加一并更新边界。扫描到倒数第二项即可，避免到终点后再跳。</p>
+<p><strong>样例解析</strong>　第一跳可到下标 1 或 2，选 1 后能直达 4。每次都跳满当前步数反而需要更多次。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="763-划分字母区间"><a class="markdownIt-Anchor" href="#763-划分字母区间"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/partition-labels/">763. 划分字母区间</a></h3>
+<p><strong>题干</strong>　给定小写英文字符串 s，将它切分成尽可能多的非空连续片段，使同一种字母只出现在其中一个片段内。</p>
+<p>各段依次拼接必须还原 s。按原顺序返回各片段的长度。</p>
+<p><strong>样例</strong>　<code>s=&quot;abacdd&quot; → [3,1,2]</code></p>
+<p><strong>题解 · 最后出现位置</strong></p>
+<p>先记录每个字母的最后位置。扫描当前段时，用见过字母的最远末次位置扩展右界。到达右界就立即切分，这是最早可切点，能给后面留下最多分段机会。</p>
+<p><strong>样例解析</strong>　首字符 a 在下标 2 再出现，所以最早在 aba 之后切。后面可再切成 c 和 dd。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h2 id="动态规划"><a class="markdownIt-Anchor" href="#动态规划"></a> 动态规划</h2>
+<h3 id="70-爬楼梯"><a class="markdownIt-Anchor" href="#70-爬楼梯"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/climbing-stairs/">70. 爬楼梯</a></h3>
+<p><strong>题干</strong>　给定正整数 n，表示从地面到楼顶共有 n 级台阶。每次只能上 1 级或 2 级，必须恰好到达第 n 级。</p>
+<p>返回不同步长序列的数量。步长相同但顺序不同也算不同走法。</p>
+<p><strong>样例</strong>　<code>n=3 → 3</code></p>
+<p><strong>题解 · 滚动递推</strong></p>
+<p>按最后一步分类，只可能从前一级或前两级到达，因此把这两处走法相加。第 0 级和第 1 级均为一种，只保留最近两个结果即可。</p>
+<p><strong>样例解析</strong>　可以走 1+1+1、1+2 或 2+1。按最后一步分组，前两级的答案不会重复计算同一条路线。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="118-杨辉三角"><a class="markdownIt-Anchor" href="#118-杨辉三角"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/pascals-triangle/">118. 杨辉三角</a></h3>
+<p><strong>题干</strong>　给定正整数 numRows，返回杨辉三角最上方的 numRows 行，按从上到下的顺序组成二维数组。</p>
+<p>首行只有 1，每行两端为 1，内部每项是上一行左右相邻两项之和。</p>
+<p><strong>样例</strong>　<code>numRows=4 → [[1],[1,1],[1,2,1],[1,3,3,1]]</code></p>
+<p><strong>题解 · 逐行递推</strong></p>
+<p>每行两端都是 1，内部每个位置由上一行正上方相邻的两项相加得到。例如上一行为 1、2、1，下一行就是 1、3、3、1。</p>
+<p><strong>样例解析</strong>　第四行内部两项分别来自 1+2 和 2+1。直接在答案中逐行构造即可。</p>
+<p><strong>复杂度</strong>　时间 O(n²)　·　空间 O(1)</p>
+<h3 id="198-打家劫舍"><a class="markdownIt-Anchor" href="#198-打家劫舍"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/house-robber/">198. 打家劫舍</a></h3>
+<p><strong>题干</strong>　给定非负整数数组 nums，表示沿街一排房屋各自存放的金额。选择任意若干间，不能同时选择相邻两间。</p>
+<p>返回所选金额的最大总和。首尾不额外相邻。</p>
+<p><strong>样例</strong>　<code>nums=[2,7,9,3,1] → 12</code></p>
+<p><strong>题解 · 选与不选</strong></p>
+<p>对当前房屋，要么跳过并继承前一间为止的最优值，要么选择它并加上前两间为止的最优值。两者取大，滚动保留两个历史结果。</p>
+<p><strong>样例解析</strong>　选择下标 0、2、4 得到 2+9+1。处理最后一间时，选择它就能接上前三间的最优值 11。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="279-完全平方数"><a class="markdownIt-Anchor" href="#279-完全平方数"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/perfect-squares/">279. 完全平方数</a></h3>
+<p><strong>题干</strong>　给定正整数 n，把它表示为若干个正整数的平方之和，返回所需平方数的最少个数。</p>
+<p>相同的平方数可重复使用，要求恰好凑成 n。</p>
+<p><strong>样例</strong>　<code>n=12 → 3</code></p>
+<p><strong>题解 · 完全背包</strong></p>
+<p>先确定凑成 0 需要零项。对从 1 到 n 的每个整数，枚举不超过它的所有正平方数作为最后一项，查出减去该项后所需的最少项数，加一后取最小值。每个整数至多尝试 √n 个平方数。</p>
+<p><strong>样例解析</strong>　4+4+4 只需三项，而优先选最大的 9 还要加三个 1，说明局部最大选择可能失效。</p>
+<p><strong>复杂度</strong>　时间 O(n√n)　·　空间 O(n)</p>
+<h3 id="322-零钱兑换"><a class="markdownIt-Anchor" href="#322-零钱兑换"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/coin-change/">322. 零钱兑换</a></h3>
+<p><strong>题干</strong>　给定正整数数组 coins 表示可选硬币面值，以及非负整数 amount。每种硬币数量无限，求恰好凑成 amount 的最少枚数。</p>
+<p>若无法凑出，返回 −1。金额为 0 时返回 0。</p>
+<p><strong>样例</strong>　<code>coins=[1,3,4], amount=6 → 2</code></p>
+<p><strong>题解 · 完全背包</strong></p>
+<p>零金额需要零枚，其他金额先标为不可达。逐个金额尝试最后一枚硬币，只有扣掉面值后的金额可达，才能用其最少枚数加一更新当前答案。</p>
+<p><strong>样例解析</strong>　选两枚 3 优于 4+1+1。设 A 为目标金额，n 为硬币面值数。</p>
+<p><strong>复杂度</strong>　时间 O(n(A+1))　·　空间 O(A+1)</p>
+<h3 id="139-单词拆分"><a class="markdownIt-Anchor" href="#139-单词拆分"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/word-break/">139. 单词拆分</a></h3>
+<p><strong>题干</strong>　给定字符串 s 和非空单词列表 wordDict，判断能否把 s 从头到尾切成一个或多个字典里的单词。</p>
+<p>同一个单词可重复使用，不要求用完字典，不能跳过或重排字符。</p>
+<p><strong>样例</strong>　<code>s=&quot;cars&quot;, wordDict=[&quot;car&quot;,&quot;ca&quot;,&quot;rs&quot;] → true</code></p>
+<p><strong>题解 · 前缀可行性</strong></p>
+<p>记录每个前缀能否完整切分，空前缀可行。对每个终点枚举最后一刀，若前半可切且末段在词典中，就标记可行。只需检查不超过最长单词长度的末段。</p>
+<p><strong>样例解析</strong>　先选最长的 car 会剩下 s。保留前缀 ca 可行这一状态，才能接上 rs。设 D 为词典总字符数、L 为最长词长，按逐字符构造并哈希候选子串计算。</p>
+<p><strong>复杂度</strong>　时间 平均 O(D+nL²)　·　空间 O(D+n+L)</p>
+<h3 id="300-最长递增子序列"><a class="markdownIt-Anchor" href="#300-最长递增子序列"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/longest-increasing-subsequence/">300. 最长递增子序列</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums，返回最长严格递增子序列的长度。</p>
+<p>可以删除任意元素但必须保持剩余元素原有顺序，相等的值不能连续入选。进阶时间为 O(n log n)。</p>
+<p><strong>样例</strong>　<code>nums=[3,1,2,2,5] → 3</code></p>
+<p><strong>题解 · 最小末尾与二分</strong></p>
+<p>记录每种长度的递增子序列所能达到的最小末尾值。新数替换第一个大于等于它的末尾值，找不到就追加。末尾越小越容易延长，相等时替换可避免误增长度。 对每个新数用二分确定替换点。表中不同位置的值可能来自不同子序列，因此表长是答案，表本身未必是一条合法子序列。</p>
+<p><strong>样例解析</strong>　第二个 2 只替换同一长度的末尾值，最后的 5 才把长度从 2 增至 3。用二分定位替换处。</p>
+<p><strong>复杂度</strong>　时间 O(n log n)　·　空间 O(n)</p>
+<h3 id="152-乘积最大子数组"><a class="markdownIt-Anchor" href="#152-乘积最大子数组"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/maximum-product-subarray/">152. 乘积最大子数组</a></h3>
+<p><strong>题干</strong>　给定非空整数数组 nums，选择至少一个元素组成的连续子数组，返回它能取得的最大乘积。</p>
+<p>允许负数、零和单元素区间。题目保证答案可用 32 位有符号整数表示。</p>
+<p><strong>样例</strong>　<code>nums=[-2,3,-4] → 24</code></p>
+<p><strong>题解 · 双极值</strong></p>
+<p>同时保留以上一项结尾的最大和最小乘积。将它们分别乘以当前数，再与当前数自身一起取新最大和新最小。负数会交换大小关系，单独选当前数则允许从零后重新开始。</p>
+<p><strong>样例解析</strong>　读到 3 时最小乘积为 −6，乘上 −4 后变成最大值 24。更新两个极值前先保存旧值。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="416-分割等和子集"><a class="markdownIt-Anchor" href="#416-分割等和子集"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/partition-equal-subset-sum/">416. 分割等和子集</a></h3>
+<p><strong>题干</strong>　给定正整数数组 nums，判断能否把全部元素分到两个子集中，使两个子集的元素和相等。</p>
+<p>每个位置恰好分配一次，重复数值可以分别选取，子集无须连续。</p>
+<p><strong>样例</strong>　<code>nums=[1,5,11,5] → true</code></p>
+<p><strong>题解 · 0-1背包</strong></p>
+<p>总和为奇数时无解。否则只需凑出总和的一半。初始只有零可达，每加入一个数便从目标向下更新可达的和。倒序保证本轮刚得到的结果不会再次使用同一个元素。</p>
+<p><strong>样例解析</strong>　总和 22，找到和为 11 的一组就够了，剩下的 1、5、5 自动满足另一组。设 T 为总和的一半向下取整。</p>
+<p><strong>复杂度</strong>　时间 O(nT)　·　空间 O(T)</p>
+<h3 id="32-最长有效括号"><a class="markdownIt-Anchor" href="#32-最长有效括号"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/longest-valid-parentheses/">32. 最长有效括号</a></h3>
+<p><strong>题干</strong>　给定只包含左右圆括号的字符串 s，返回最长合法连续括号子串的字符数。</p>
+<p>合法要求括号成对且嵌套顺序正确，不能通过删去中间字符拼接，无合法片段时返回 0。</p>
+<p><strong>样例</strong>　<code>s=&quot;)()(())&quot; → 6</code></p>
+<p><strong>题解 · 结尾状态</strong></p>
+<p>记录以各位置结尾的最长合法长度。遇到右括号，先越过前一位结尾的合法段，检查再前一位能否与当前右括号配对。若能，长度为越过的段长加二，再接上匹配左括号之前紧邻的合法段。 左括号结尾的状态为零。若越过已有合法段后已到串首之外，当前右括号无法配对。最后取所有结尾状态的最大值。</p>
+<p><strong>样例解析</strong>　最后一个右括号越过内部的 ()，与下标 3 的左括号配对得到 (())，再接上前面的 ()，总长 6。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(n)</p>
+<h2 id="多维动态规划"><a class="markdownIt-Anchor" href="#多维动态规划"></a> 多维动态规划</h2>
+<h3 id="62-不同路径"><a class="markdownIt-Anchor" href="#62-不同路径"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/unique-paths/">62. 不同路径</a></h3>
+<p><strong>题干</strong>　一个机器人位于 m 行 n 列网格的左上格，每步只能向右或向下移动一格，目标是右下格。</p>
+<p>网格内没有障碍，返回不同移动序列的总数。</p>
+<p><strong>样例</strong>　<code>m=2, n=3 → 3</code></p>
+<p><strong>题解 · 网格计数</strong></p>
+<p>首行和首列都只有一种走法。其他格子的最后一步只可能来自上方或左方，把这两处路线数相加即可。逐行更新时只需保留一行。</p>
+<p><strong>样例解析</strong>　三条路线为右右下、右下右、下右右。交换行列不改变总数，可沿较短维度存储。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(min(m,n))</p>
+<h3 id="64-最小路径和"><a class="markdownIt-Anchor" href="#64-最小路径和"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/minimum-path-sum/">64. 最小路径和</a></h3>
+<p><strong>题干</strong>　给定非负整数矩阵 grid，从左上格到右下格，每步只能向右或向下移动一格。</p>
+<p>沿途经过的每格数值都计入路径和，包括起点和终点。返回最小路径和。</p>
+<p><strong>样例</strong>　<code>grid=[[1,4,1],[2,1,3]] → 7</code></p>
+<p><strong>题解 · 网格最短路径</strong></p>
+<p>起点代价为自身权值，首行和首列只能沿边界累加。内部每格取上方和左方累计代价中较小者，再加当前格权值。 若希望保留原网格，可另外开一行存储累计代价。</p>
+<p><strong>样例解析</strong>　走下、右、右得到 1+2+1+3。逐行更新一维数组，覆盖前是上方代价，左邻已是本行代价。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(n)</p>
+<h3 id="5-最长回文子串"><a class="markdownIt-Anchor" href="#5-最长回文子串"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/longest-palindromic-substring/">5. 最长回文子串</a></h3>
+<p><strong>题干</strong>　给定非空字符串 s，找出正读与反读完全一致的最长连续子串，并返回子串本身。</p>
+<p>区分大小写。若有多个同样长的答案，返回任意一个。</p>
+<p><strong>样例</strong>　<code>s=&quot;cbbd&quot; → &quot;bb&quot;</code></p>
+<p><strong>题解 · 中心扩展</strong></p>
+<p>枚举所有可能的中心，包括单个字符和相邻字符之间的空隙。左右字符相同就继续向外扩展，遇到不同或越界时比较刚才的合法区间与历史最优长度。两种中心分别覆盖奇长和偶长回文。</p>
+<p><strong>样例解析</strong>　最长回文的中心在两个 b 之间，只尝试以单个字符为中心会漏掉它。只保存最佳区间，最后再截取。</p>
+<p><strong>复杂度</strong>　时间 O(n²)　·　空间 O(1)</p>
+<h3 id="1143-最长公共子序列"><a class="markdownIt-Anchor" href="#1143-最长公共子序列"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/longest-common-subsequence/">1143. 最长公共子序列</a></h3>
+<p><strong>题干</strong>　给定字符串 text1 和 text2，返回两者最长公共子序列的长度。</p>
+<p>子序列可通过删除任意字符得到，剩余顺序不可改变，字符不要求连续。没有公共字符返回 0。</p>
+<p><strong>样例</strong>　<code>text1=&quot;abcde&quot;, text2=&quot;ace&quot; → 3</code></p>
+<p><strong>题解 · 双前缀</strong></p>
+<p>用两个前缀长度确定一个状态，任一为空时结果为零。末字符相同就把两个前缀同时缩短一位的答案加一。否则分别舍弃一边的末字符，在两种结果中取较大值。 两个字符串的最后一个字符不同时，公共子序列不可能同时使用这两个末位，所以两种舍弃方式覆盖全部情况。</p>
+<p><strong>样例解析</strong>　从第一个字符串删掉 b 和 d 就得到 ace，长度已达到较短字符串的长度上限。</p>
+<p><strong>复杂度</strong>　时间 O(mn)　·　空间 O(mn)</p>
+<h3 id="72-编辑距离"><a class="markdownIt-Anchor" href="#72-编辑距离"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/edit-distance/">72. 编辑距离</a></h3>
+<p><strong>题干</strong>　给定字符串 word1、word2，求把 word1 转成 word2 所需的最少单字符编辑次数。</p>
+<p>每次只能插入、删除或替换一个字符，代价均为 1。允许空串，交换两个字符不算单次操作。</p>
+<p><strong>样例</strong>　<code>word1=&quot;cat&quot;, word2=&quot;cuts&quot; → 2</code></p>
+<p><strong>题解 · 双前缀</strong></p>
+<p>以第一个单词的前缀长度为行号，第二个为列号。每格表示两个前缀间的最少操作数。空串与另一前缀的距离是其长度。末字符相同就沿用左上格，否则从上、左、左上三个状态取最小值加一，分别对应删除、插入和替换。</p>
+<p><strong>样例解析</strong>　先把 a 替换成 u 得到 cut，再在末尾插入 s。只插入一次无法同时修正 a。</p>
+<p><strong>复杂度</strong>　时间 O((m+1)(n+1))　·　空间 O((m+1)(n+1))</p>
+<h2 id="技巧"><a class="markdownIt-Anchor" href="#技巧"></a> 技巧</h2>
+<h3 id="136-只出现一次的数字"><a class="markdownIt-Anchor" href="#136-只出现一次的数字"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/single-number/">136. 只出现一次的数字</a></h3>
+<p><strong>题干</strong>　给定非空整数数组 nums，恰有一个值出现一次，其余每个值都恰好出现两次。</p>
+<p>返回只出现一次的值，必须使用 O(n) 时间和 O(1) 额外空间。</p>
+<p><strong>样例</strong>　<code>nums=[4,-1,2,-1,4] → 2</code></p>
+<p><strong>题解 · 异或抵消</strong></p>
+<p>将所有整数依次按位异或。相同数异或为零，零与任意数异或仍是原数。异或可交换和结合，所以成对元素无论相隔多远都会抵消。</p>
+<p><strong>样例解析</strong>　两个 4 和两个 −1 各自抵消，剩下 2。负数也遵循相同的按位运算规则。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="169-多数元素"><a class="markdownIt-Anchor" href="#169-多数元素"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/majority-element/">169. 多数元素</a></h3>
+<p><strong>题干</strong>　给定长度为 n 的非空整数数组 nums，保证有一个值的出现次数严格超过 n 的一半。</p>
+<p>返回该值，不能只找出现次数达到一半的元素。进阶要求线性时间和常数空间。</p>
+<p><strong>样例</strong>　<code>nums=[2,1,2,1,2] → 2</code></p>
+<p><strong>题解 · 多数投票</strong></p>
+<p>维护候选值和票数。票数归零就选当前数为新候选，相同加一，不同减一。每次抵消相当于删除两个不同的数，严格过半的元素一定能留到最后。</p>
+<p><strong>样例解析</strong>　前四项可以两两抵消，剩下 2。如果取消多数一定存在的保证，就必须再遍历一次验证候选。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="75-颜色分类"><a class="markdownIt-Anchor" href="#75-颜色分类"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/sort-colors/">75. 颜色分类</a></h3>
+<p><strong>题干</strong>　给定只包含 0、1、2 的数组 nums，三个数字依次代表红、白、蓝。请原地重排，使相同颜色相邻，顺序为红、白、蓝。</p>
+<p>不能调用库排序。进阶要求仅扫描一遍并使用常数额外空间。</p>
+<p><strong>样例</strong>　<code>nums=[2,0,2,1,1,0] → [0,0,1,1,2,2]</code></p>
+<p><strong>题解 · 三路划分</strong></p>
+<p>维护左端的 0 区、右端的 2 区和中间待处理区。从左扫描，遇 0 换到左区并前进，遇 1 直接前进，遇 2 换到右区后原地再检查，因为换回的数还没处理。</p>
+<p><strong>样例解析</strong>　第一次把开头的 2 与末尾的 0 交换后，当前位置还要按 0 的规则处理，不能直接略过。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="31-下一个排列"><a class="markdownIt-Anchor" href="#31-下一个排列"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/next-permutation/">31. 下一个排列</a></h3>
+<p><strong>题干</strong>　给定整数数组 nums，其中可能有重复值。把它改为所有不同排列按字典序升序排列时紧随当前排列的那一个。</p>
+<p>若当前已是最大排列，就回到最小排列。必须原地修改，额外空间为 O(1)。</p>
+<p><strong>样例</strong>　<code>nums=[1,3,2] → [2,1,3]</code></p>
+<p><strong>题解 · 字典序后继</strong></p>
+<p>从右向左找第一个小于右邻的数。在其右侧找最靠右且比它大的数交换，再反转后缀。这样前缀只增加必要的一点，后缀则降到最小。找不到上升处就整体反转。</p>
+<p><strong>样例解析</strong>　右侧 3、2 已经降序。把 1 与刚好更大的 2 交换得到 [2,3,1]，再把后缀改成最小顺序。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+<h3 id="287-寻找重复数"><a class="markdownIt-Anchor" href="#287-寻找重复数"></a> <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/find-the-duplicate-number/">287. 寻找重复数</a></h3>
+<p><strong>题干</strong>　给定长度为 n+1 的数组 nums，每个数都在 1 到 n 之间。只有一种数出现多次，其余值最多出现一次。</p>
+<p>返回重复的数。不能修改原数组，额外空间必须为 O(1)，进阶要求线性时间。</p>
+<p><strong>样例</strong>　<code>nums=[1,3,4,2,2] → 2</code></p>
+<p><strong>题解 · 隐式链表判环</strong></p>
+<p>把下标当节点，该位置的值当下一节点。从 0 出发必进环，且 0 没有入边，所以环入口同时有来自环外和环内的前驱，正是重复值。让两个指针从 0 出发，沿映射分别每轮走一步和两步。首次移动后相遇时让一个回到 0，同速前进，重逢处就是入口。</p>
+<p><strong>样例解析</strong>　沿下标 0→1→3→2→4→2 前进，2 同时由 3 和 4 指向，因此既是环入口也是重复数。</p>
+<p><strong>复杂度</strong>　时间 O(n)　·　空间 O(1)</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      
+      
+      
+      
+      
+      
+      
+      
+
+    </footer>
+  </div>
+  
+  <nav id="article-nav" data-aos="fade-up">
+    
+    
+    <div class="article-nav-link-wrap article-nav-link-right">
+      
+        
+        
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="我的一天" class="lazyload">
+        
+      
+      <a href="/2026/07/06/%E6%88%91%E7%9A%84%E4%B8%80%E5%A4%A9/"></a>
+      <div class="article-nav-caption">Older</div>
+      <h3 class="article-nav-title">
+        
+          我的一天
+        
+      </h3>
+    </div>
+    
+  </nav>
+
+
+</article>
+
+
+
+
+
+
+</section>
+          
+            <aside id="sidebar">
+  
+  
+  <div class="sidebar-wrapper wrap-sticky">
+    <div class="sidebar-wrap" data-aos="fade-up">
+      
+        <div class="sidebar-toc-sidebar"><div class="sidebar-toc">
+  <h3 class="toc-title">Contents</h3>
+  <div class="sidebar-toc-wrapper toc-div-class" >
+      
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#leetcode-hot-100-%E9%A2%98%E5%B9%B2%E4%B8%8E%E9%A2%98%E8%A7%A3%E8%AF%A6%E8%A7%A3%E7%89%88"><span class="toc-number">1.</span> <span class="toc-text"> LeetCode Hot 100 · 题干与题解详解版</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%88%E5%B8%8C"><span class="toc-number">1.1.</span> <span class="toc-text"> 哈希</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C"><span class="toc-number">1.1.1.</span> <span class="toc-text"> 1. 两数之和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#49-%E5%AD%97%E6%AF%8D%E5%BC%82%E4%BD%8D%E8%AF%8D%E5%88%86%E7%BB%84"><span class="toc-number">1.1.2.</span> <span class="toc-text"> 49. 字母异位词分组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#128-%E6%9C%80%E9%95%BF%E8%BF%9E%E7%BB%AD%E5%BA%8F%E5%88%97"><span class="toc-number">1.1.3.</span> <span class="toc-text"> 128. 最长连续序列</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%8C%E6%8C%87%E9%92%88"><span class="toc-number">1.2.</span> <span class="toc-text"> 双指针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#283-%E7%A7%BB%E5%8A%A8%E9%9B%B6"><span class="toc-number">1.2.1.</span> <span class="toc-text"> 283. 移动零</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-%E7%9B%9B%E6%9C%80%E5%A4%9A%E6%B0%B4%E7%9A%84%E5%AE%B9%E5%99%A8"><span class="toc-number">1.2.2.</span> <span class="toc-text"> 11. 盛最多水的容器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#15-%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C"><span class="toc-number">1.2.3.</span> <span class="toc-text"> 15. 三数之和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#42-%E6%8E%A5%E9%9B%A8%E6%B0%B4"><span class="toc-number">1.2.4.</span> <span class="toc-text"> 42. 接雨水</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3"><span class="toc-number">1.3.</span> <span class="toc-text"> 滑动窗口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2"><span class="toc-number">1.3.1.</span> <span class="toc-text"> 3. 无重复字符的最长子串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#438-%E6%89%BE%E5%88%B0%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%AD%E6%89%80%E6%9C%89%E5%AD%97%E6%AF%8D%E5%BC%82%E4%BD%8D%E8%AF%8D"><span class="toc-number">1.3.2.</span> <span class="toc-text"> 438. 找到字符串中所有字母异位词</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%90%E4%B8%B2"><span class="toc-number">1.4.</span> <span class="toc-text"> 子串</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#560-%E5%92%8C%E4%B8%BA-k-%E7%9A%84%E5%AD%90%E6%95%B0%E7%BB%84"><span class="toc-number">1.4.1.</span> <span class="toc-text"> 560. 和为 K 的子数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#239-%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3%E6%9C%80%E5%A4%A7%E5%80%BC"><span class="toc-number">1.4.2.</span> <span class="toc-text"> 239. 滑动窗口最大值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#76-%E6%9C%80%E5%B0%8F%E8%A6%86%E7%9B%96%E5%AD%90%E4%B8%B2"><span class="toc-number">1.4.3.</span> <span class="toc-text"> 76. 最小覆盖子串</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%99%AE%E9%80%9A%E6%95%B0%E7%BB%84"><span class="toc-number">1.5.</span> <span class="toc-text"> 普通数组</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#53-%E6%9C%80%E5%A4%A7%E5%AD%90%E6%95%B0%E7%BB%84%E5%92%8C"><span class="toc-number">1.5.1.</span> <span class="toc-text"> 53. 最大子数组和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#56-%E5%90%88%E5%B9%B6%E5%8C%BA%E9%97%B4"><span class="toc-number">1.5.2.</span> <span class="toc-text"> 56. 合并区间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#189-%E8%BD%AE%E8%BD%AC%E6%95%B0%E7%BB%84"><span class="toc-number">1.5.3.</span> <span class="toc-text"> 189. 轮转数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#238-%E9%99%A4%E8%87%AA%E8%BA%AB%E4%BB%A5%E5%A4%96%E6%95%B0%E7%BB%84%E7%9A%84%E4%B9%98%E7%A7%AF"><span class="toc-number">1.5.4.</span> <span class="toc-text"> 238. 除自身以外数组的乘积</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#41-%E7%BC%BA%E5%A4%B1%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%AD%A3%E6%95%B0"><span class="toc-number">1.5.5.</span> <span class="toc-text"> 41. 缺失的第一个正数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9F%A9%E9%98%B5"><span class="toc-number">1.6.</span> <span class="toc-text"> 矩阵</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#73-%E7%9F%A9%E9%98%B5%E7%BD%AE%E9%9B%B6"><span class="toc-number">1.6.1.</span> <span class="toc-text"> 73. 矩阵置零</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#54-%E8%9E%BA%E6%97%8B%E7%9F%A9%E9%98%B5"><span class="toc-number">1.6.2.</span> <span class="toc-text"> 54. 螺旋矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#48-%E6%97%8B%E8%BD%AC%E5%9B%BE%E5%83%8F"><span class="toc-number">1.6.3.</span> <span class="toc-text"> 48. 旋转图像</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#240-%E6%90%9C%E7%B4%A2%E4%BA%8C%E7%BB%B4%E7%9F%A9%E9%98%B5-ii"><span class="toc-number">1.6.4.</span> <span class="toc-text"> 240. 搜索二维矩阵 II</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.</span> <span class="toc-text"> 链表</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#160-%E7%9B%B8%E4%BA%A4%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.1.</span> <span class="toc-text"> 160. 相交链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#206-%E5%8F%8D%E8%BD%AC%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.2.</span> <span class="toc-text"> 206. 反转链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#234-%E5%9B%9E%E6%96%87%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.3.</span> <span class="toc-text"> 234. 回文链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#141-%E7%8E%AF%E5%BD%A2%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.4.</span> <span class="toc-text"> 141. 环形链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#142-%E7%8E%AF%E5%BD%A2%E9%93%BE%E8%A1%A8-ii"><span class="toc-number">1.7.5.</span> <span class="toc-text"> 142. 环形链表 II</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#21-%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.6.</span> <span class="toc-text"> 21. 合并两个有序链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0"><span class="toc-number">1.7.7.</span> <span class="toc-text"> 2. 两数相加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-%E5%88%A0%E9%99%A4%E9%93%BE%E8%A1%A8%E7%9A%84%E5%80%92%E6%95%B0%E7%AC%AC-n-%E4%B8%AA%E7%BB%93%E7%82%B9"><span class="toc-number">1.7.8.</span> <span class="toc-text"> 19. 删除链表的倒数第 N 个结点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#24-%E4%B8%A4%E4%B8%A4%E4%BA%A4%E6%8D%A2%E9%93%BE%E8%A1%A8%E4%B8%AD%E7%9A%84%E8%8A%82%E7%82%B9"><span class="toc-number">1.7.9.</span> <span class="toc-text"> 24. 两两交换链表中的节点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#25-k-%E4%B8%AA%E4%B8%80%E7%BB%84%E7%BF%BB%E8%BD%AC%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.10.</span> <span class="toc-text"> 25. K 个一组翻转链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#138-%E9%9A%8F%E6%9C%BA%E9%93%BE%E8%A1%A8%E7%9A%84%E5%A4%8D%E5%88%B6"><span class="toc-number">1.7.11.</span> <span class="toc-text"> 138. 随机链表的复制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#148-%E6%8E%92%E5%BA%8F%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.12.</span> <span class="toc-text"> 148. 排序链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#23-%E5%90%88%E5%B9%B6-k-%E4%B8%AA%E5%8D%87%E5%BA%8F%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.13.</span> <span class="toc-text"> 23. 合并 K 个升序链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#146-lru-%E7%BC%93%E5%AD%98"><span class="toc-number">1.7.14.</span> <span class="toc-text"> 146. LRU 缓存</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.</span> <span class="toc-text"> 二叉树</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#94-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E4%B8%AD%E5%BA%8F%E9%81%8D%E5%8E%86"><span class="toc-number">1.8.1.</span> <span class="toc-text"> 94. 二叉树的中序遍历</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#104-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6"><span class="toc-number">1.8.2.</span> <span class="toc-text"> 104. 二叉树的最大深度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#226-%E7%BF%BB%E8%BD%AC%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.3.</span> <span class="toc-text"> 226. 翻转二叉树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#101-%E5%AF%B9%E7%A7%B0%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.4.</span> <span class="toc-text"> 101. 对称二叉树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#543-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E7%9B%B4%E5%BE%84"><span class="toc-number">1.8.5.</span> <span class="toc-text"> 543. 二叉树的直径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#102-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E5%B1%82%E5%BA%8F%E9%81%8D%E5%8E%86"><span class="toc-number">1.8.6.</span> <span class="toc-text"> 102. 二叉树的层序遍历</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#108-%E5%B0%86%E6%9C%89%E5%BA%8F%E6%95%B0%E7%BB%84%E8%BD%AC%E6%8D%A2%E4%B8%BA%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91"><span class="toc-number">1.8.7.</span> <span class="toc-text"> 108. 将有序数组转换为二叉搜索树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#98-%E9%AA%8C%E8%AF%81%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91"><span class="toc-number">1.8.8.</span> <span class="toc-text"> 98. 验证二叉搜索树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#230-%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91%E4%B8%AD%E7%AC%AC-k-%E5%B0%8F%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-number">1.8.9.</span> <span class="toc-text"> 230. 二叉搜索树中第 K 小的元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#199-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E5%8F%B3%E8%A7%86%E5%9B%BE"><span class="toc-number">1.8.10.</span> <span class="toc-text"> 199. 二叉树的右视图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#114-%E4%BA%8C%E5%8F%89%E6%A0%91%E5%B1%95%E5%BC%80%E4%B8%BA%E9%93%BE%E8%A1%A8"><span class="toc-number">1.8.11.</span> <span class="toc-text"> 114. 二叉树展开为链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#105-%E4%BB%8E%E5%89%8D%E5%BA%8F%E4%B8%8E%E4%B8%AD%E5%BA%8F%E9%81%8D%E5%8E%86%E5%BA%8F%E5%88%97%E6%9E%84%E9%80%A0%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.12.</span> <span class="toc-text"> 105. 从前序与中序遍历序列构造二叉树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#437-%E8%B7%AF%E5%BE%84%E6%80%BB%E5%92%8C-iii"><span class="toc-number">1.8.13.</span> <span class="toc-text"> 437. 路径总和 III</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#236-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E6%9C%80%E8%BF%91%E5%85%AC%E5%85%B1%E7%A5%96%E5%85%88"><span class="toc-number">1.8.14.</span> <span class="toc-text"> 236. 二叉树的最近公共祖先</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#124-%E4%BA%8C%E5%8F%89%E6%A0%91%E4%B8%AD%E7%9A%84%E6%9C%80%E5%A4%A7%E8%B7%AF%E5%BE%84%E5%92%8C"><span class="toc-number">1.8.15.</span> <span class="toc-text"> 124. 二叉树中的最大路径和</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%BE%E8%AE%BA"><span class="toc-number">1.9.</span> <span class="toc-text"> 图论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#200-%E5%B2%9B%E5%B1%BF%E6%95%B0%E9%87%8F"><span class="toc-number">1.9.1.</span> <span class="toc-text"> 200. 岛屿数量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#994-%E8%85%90%E7%83%82%E7%9A%84%E6%A9%98%E5%AD%90"><span class="toc-number">1.9.2.</span> <span class="toc-text"> 994. 腐烂的橘子</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#207-%E8%AF%BE%E7%A8%8B%E8%A1%A8"><span class="toc-number">1.9.3.</span> <span class="toc-text"> 207. 课程表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#208-%E5%AE%9E%E7%8E%B0-trie%E5%89%8D%E7%BC%80%E6%A0%91"><span class="toc-number">1.9.4.</span> <span class="toc-text"> 208. 实现 Trie（前缀树）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E6%BA%AF"><span class="toc-number">1.10.</span> <span class="toc-text"> 回溯</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#46-%E5%85%A8%E6%8E%92%E5%88%97"><span class="toc-number">1.10.1.</span> <span class="toc-text"> 46. 全排列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#78-%E5%AD%90%E9%9B%86"><span class="toc-number">1.10.2.</span> <span class="toc-text"> 78. 子集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#17-%E7%94%B5%E8%AF%9D%E5%8F%B7%E7%A0%81%E7%9A%84%E5%AD%97%E6%AF%8D%E7%BB%84%E5%90%88"><span class="toc-number">1.10.3.</span> <span class="toc-text"> 17. 电话号码的字母组合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#39-%E7%BB%84%E5%90%88%E6%80%BB%E5%92%8C"><span class="toc-number">1.10.4.</span> <span class="toc-text"> 39. 组合总和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#22-%E6%8B%AC%E5%8F%B7%E7%94%9F%E6%88%90"><span class="toc-number">1.10.5.</span> <span class="toc-text"> 22. 括号生成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#79-%E5%8D%95%E8%AF%8D%E6%90%9C%E7%B4%A2"><span class="toc-number">1.10.6.</span> <span class="toc-text"> 79. 单词搜索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#131-%E5%88%86%E5%89%B2%E5%9B%9E%E6%96%87%E4%B8%B2"><span class="toc-number">1.10.7.</span> <span class="toc-text"> 131. 分割回文串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#51-n-%E7%9A%87%E5%90%8E"><span class="toc-number">1.10.8.</span> <span class="toc-text"> 51. N 皇后</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE"><span class="toc-number">1.11.</span> <span class="toc-text"> 二分查找</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#35-%E6%90%9C%E7%B4%A2%E6%8F%92%E5%85%A5%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.11.1.</span> <span class="toc-text"> 35. 搜索插入位置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#74-%E6%90%9C%E7%B4%A2%E4%BA%8C%E7%BB%B4%E7%9F%A9%E9%98%B5"><span class="toc-number">1.11.2.</span> <span class="toc-text"> 74. 搜索二维矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#34-%E5%9C%A8%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E6%9F%A5%E6%89%BE%E5%85%83%E7%B4%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%92%8C%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.11.3.</span> <span class="toc-text"> 34. 在排序数组中查找元素的第一个和最后一个位置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#33-%E6%90%9C%E7%B4%A2%E6%97%8B%E8%BD%AC%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84"><span class="toc-number">1.11.4.</span> <span class="toc-text"> 33. 搜索旋转排序数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#153-%E5%AF%BB%E6%89%BE%E6%97%8B%E8%BD%AC%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E6%9C%80%E5%B0%8F%E5%80%BC"><span class="toc-number">1.11.5.</span> <span class="toc-text"> 153. 寻找旋转排序数组中的最小值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%AF%BB%E6%89%BE%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%BA%8F%E6%95%B0%E7%BB%84%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0"><span class="toc-number">1.11.6.</span> <span class="toc-text"> 4. 寻找两个正序数组的中位数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%88"><span class="toc-number">1.12.</span> <span class="toc-text"> 栈</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#20-%E6%9C%89%E6%95%88%E7%9A%84%E6%8B%AC%E5%8F%B7"><span class="toc-number">1.12.1.</span> <span class="toc-text"> 20. 有效的括号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#155-%E6%9C%80%E5%B0%8F%E6%A0%88"><span class="toc-number">1.12.2.</span> <span class="toc-text"> 155. 最小栈</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#394-%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%A7%A3%E7%A0%81"><span class="toc-number">1.12.3.</span> <span class="toc-text"> 394. 字符串解码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#739-%E6%AF%8F%E6%97%A5%E6%B8%A9%E5%BA%A6"><span class="toc-number">1.12.4.</span> <span class="toc-text"> 739. 每日温度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#84-%E6%9F%B1%E7%8A%B6%E5%9B%BE%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%E7%9F%A9%E5%BD%A2"><span class="toc-number">1.12.5.</span> <span class="toc-text"> 84. 柱状图中最大的矩形</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A0%86"><span class="toc-number">1.13.</span> <span class="toc-text"> 堆</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#215-%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E7%AC%AC-k-%E4%B8%AA%E6%9C%80%E5%A4%A7%E5%85%83%E7%B4%A0"><span class="toc-number">1.13.1.</span> <span class="toc-text"> 215. 数组中的第 K 个最大元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#347-%E5%89%8D-k-%E4%B8%AA%E9%AB%98%E9%A2%91%E5%85%83%E7%B4%A0"><span class="toc-number">1.13.2.</span> <span class="toc-text"> 347. 前 K 个高频元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#295-%E6%95%B0%E6%8D%AE%E6%B5%81%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0"><span class="toc-number">1.13.3.</span> <span class="toc-text"> 295. 数据流的中位数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95"><span class="toc-number">1.14.</span> <span class="toc-text"> 贪心算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#121-%E4%B9%B0%E5%8D%96%E8%82%A1%E7%A5%A8%E7%9A%84%E6%9C%80%E4%BD%B3%E6%97%B6%E6%9C%BA"><span class="toc-number">1.14.1.</span> <span class="toc-text"> 121. 买卖股票的最佳时机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#55-%E8%B7%B3%E8%B7%83%E6%B8%B8%E6%88%8F"><span class="toc-number">1.14.2.</span> <span class="toc-text"> 55. 跳跃游戏</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#45-%E8%B7%B3%E8%B7%83%E6%B8%B8%E6%88%8F-ii"><span class="toc-number">1.14.3.</span> <span class="toc-text"> 45. 跳跃游戏 II</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#763-%E5%88%92%E5%88%86%E5%AD%97%E6%AF%8D%E5%8C%BA%E9%97%B4"><span class="toc-number">1.14.4.</span> <span class="toc-text"> 763. 划分字母区间</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="toc-number">1.15.</span> <span class="toc-text"> 动态规划</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#70-%E7%88%AC%E6%A5%BC%E6%A2%AF"><span class="toc-number">1.15.1.</span> <span class="toc-text"> 70. 爬楼梯</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#118-%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92"><span class="toc-number">1.15.2.</span> <span class="toc-text"> 118. 杨辉三角</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#198-%E6%89%93%E5%AE%B6%E5%8A%AB%E8%88%8D"><span class="toc-number">1.15.3.</span> <span class="toc-text"> 198. 打家劫舍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#279-%E5%AE%8C%E5%85%A8%E5%B9%B3%E6%96%B9%E6%95%B0"><span class="toc-number">1.15.4.</span> <span class="toc-text"> 279. 完全平方数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#322-%E9%9B%B6%E9%92%B1%E5%85%91%E6%8D%A2"><span class="toc-number">1.15.5.</span> <span class="toc-text"> 322. 零钱兑换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#139-%E5%8D%95%E8%AF%8D%E6%8B%86%E5%88%86"><span class="toc-number">1.15.6.</span> <span class="toc-text"> 139. 单词拆分</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#300-%E6%9C%80%E9%95%BF%E9%80%92%E5%A2%9E%E5%AD%90%E5%BA%8F%E5%88%97"><span class="toc-number">1.15.7.</span> <span class="toc-text"> 300. 最长递增子序列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#152-%E4%B9%98%E7%A7%AF%E6%9C%80%E5%A4%A7%E5%AD%90%E6%95%B0%E7%BB%84"><span class="toc-number">1.15.8.</span> <span class="toc-text"> 152. 乘积最大子数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#416-%E5%88%86%E5%89%B2%E7%AD%89%E5%92%8C%E5%AD%90%E9%9B%86"><span class="toc-number">1.15.9.</span> <span class="toc-text"> 416. 分割等和子集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#32-%E6%9C%80%E9%95%BF%E6%9C%89%E6%95%88%E6%8B%AC%E5%8F%B7"><span class="toc-number">1.15.10.</span> <span class="toc-text"> 32. 最长有效括号</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="toc-number">1.16.</span> <span class="toc-text"> 多维动态规划</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#62-%E4%B8%8D%E5%90%8C%E8%B7%AF%E5%BE%84"><span class="toc-number">1.16.1.</span> <span class="toc-text"> 62. 不同路径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#64-%E6%9C%80%E5%B0%8F%E8%B7%AF%E5%BE%84%E5%92%8C"><span class="toc-number">1.16.2.</span> <span class="toc-text"> 64. 最小路径和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%9C%80%E9%95%BF%E5%9B%9E%E6%96%87%E5%AD%90%E4%B8%B2"><span class="toc-number">1.16.3.</span> <span class="toc-text"> 5. 最长回文子串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1143-%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%AD%90%E5%BA%8F%E5%88%97"><span class="toc-number">1.16.4.</span> <span class="toc-text"> 1143. 最长公共子序列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#72-%E7%BC%96%E8%BE%91%E8%B7%9D%E7%A6%BB"><span class="toc-number">1.16.5.</span> <span class="toc-text"> 72. 编辑距离</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%80%E5%B7%A7"><span class="toc-number">1.17.</span> <span class="toc-text"> 技巧</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#136-%E5%8F%AA%E5%87%BA%E7%8E%B0%E4%B8%80%E6%AC%A1%E7%9A%84%E6%95%B0%E5%AD%97"><span class="toc-number">1.17.1.</span> <span class="toc-text"> 136. 只出现一次的数字</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#169-%E5%A4%9A%E6%95%B0%E5%85%83%E7%B4%A0"><span class="toc-number">1.17.2.</span> <span class="toc-text"> 169. 多数元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#75-%E9%A2%9C%E8%89%B2%E5%88%86%E7%B1%BB"><span class="toc-number">1.17.3.</span> <span class="toc-text"> 75. 颜色分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#31-%E4%B8%8B%E4%B8%80%E4%B8%AA%E6%8E%92%E5%88%97"><span class="toc-number">1.17.4.</span> <span class="toc-text"> 31. 下一个排列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#287-%E5%AF%BB%E6%89%BE%E9%87%8D%E5%A4%8D%E6%95%B0"><span class="toc-number">1.17.5.</span> <span class="toc-text"> 287. 寻找重复数</span></a></li></ol></li></ol></li></ol>
+      
+  </div>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="likeclouders" class="lazyload">
+  <div class="sidebar-author-name">likeclouders</div>
+  <div class="sidebar-description">一别京华近十年 此心无日不悠然</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>Posts</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>Categories</div>
+    <div class="sidebar-state-number">0</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>Tags</div>
+    <div class="sidebar-state-number">0</div>
+  </div>
+</div>
+<div class="sidebar-social">
+  
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/123hxc itemprop="url" target="_blank" aria-label="github" rel="noopener external nofollow noreferrer"></a>
+    </div>
+  
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/3494362566625879?spm_id_from=333.1007.0.0 itemprop="url" target="_blank" aria-label="bilibili" rel="noopener external nofollow noreferrer"></a>
+    </div>
+  
+</div>
+<div class="sidebar-menu">
+  
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">Home</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">Archives</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">About</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">Friend</div>
+      </div>
+    
+  
+</div>
+</div>
+      
+      
+        <div class="sidebar-btn-wrapper" style="position:static">
+          <div class="sidebar-toc-btn current"></div>
+          <div class="sidebar-common-btn"></div>
+        </div>
+      
+    </div>
+  </div>
+
+  <div class="sidebar-widget">
+  
+  </div>
+</aside>
+
+          
+        </div>
+        <footer id="footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    
+    <div>
+      <span class="icon-copyright"></span>
+      2020-2026
+      <span class="footer-info-sep rotate"></span>
+      likeclouders
+    </div>
+    
+      <div>
+        Powered by&nbsp;<a href="https://hexo.io/" rel="noopener external nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
+        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener external nofollow noreferrer" target="_blank">Reimu</a>
+      </div>
+    
+    
+      <div>
+        <span class="icon-brush"></span>
+        55.6k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        03:37
+      </div>
+    
+    
+    
+    
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">Number of visits&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">Number of visitors&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+    
+  </div>
+</footer>
+
+        
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav">
+  <div class="sidebar-wrap">
+    
+      <div class="sidebar-toc-sidebar"><div class="sidebar-toc">
+  <h3 class="toc-title">Contents</h3>
+  <div class="sidebar-toc-wrapper toc-div-class" >
+      
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#leetcode-hot-100-%E9%A2%98%E5%B9%B2%E4%B8%8E%E9%A2%98%E8%A7%A3%E8%AF%A6%E8%A7%A3%E7%89%88"><span class="toc-number">1.</span> <span class="toc-text"> LeetCode Hot 100 · 题干与题解详解版</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%88%E5%B8%8C"><span class="toc-number">1.1.</span> <span class="toc-text"> 哈希</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C"><span class="toc-number">1.1.1.</span> <span class="toc-text"> 1. 两数之和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#49-%E5%AD%97%E6%AF%8D%E5%BC%82%E4%BD%8D%E8%AF%8D%E5%88%86%E7%BB%84"><span class="toc-number">1.1.2.</span> <span class="toc-text"> 49. 字母异位词分组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#128-%E6%9C%80%E9%95%BF%E8%BF%9E%E7%BB%AD%E5%BA%8F%E5%88%97"><span class="toc-number">1.1.3.</span> <span class="toc-text"> 128. 最长连续序列</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%8C%E6%8C%87%E9%92%88"><span class="toc-number">1.2.</span> <span class="toc-text"> 双指针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#283-%E7%A7%BB%E5%8A%A8%E9%9B%B6"><span class="toc-number">1.2.1.</span> <span class="toc-text"> 283. 移动零</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-%E7%9B%9B%E6%9C%80%E5%A4%9A%E6%B0%B4%E7%9A%84%E5%AE%B9%E5%99%A8"><span class="toc-number">1.2.2.</span> <span class="toc-text"> 11. 盛最多水的容器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#15-%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C"><span class="toc-number">1.2.3.</span> <span class="toc-text"> 15. 三数之和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#42-%E6%8E%A5%E9%9B%A8%E6%B0%B4"><span class="toc-number">1.2.4.</span> <span class="toc-text"> 42. 接雨水</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3"><span class="toc-number">1.3.</span> <span class="toc-text"> 滑动窗口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2"><span class="toc-number">1.3.1.</span> <span class="toc-text"> 3. 无重复字符的最长子串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#438-%E6%89%BE%E5%88%B0%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%AD%E6%89%80%E6%9C%89%E5%AD%97%E6%AF%8D%E5%BC%82%E4%BD%8D%E8%AF%8D"><span class="toc-number">1.3.2.</span> <span class="toc-text"> 438. 找到字符串中所有字母异位词</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%90%E4%B8%B2"><span class="toc-number">1.4.</span> <span class="toc-text"> 子串</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#560-%E5%92%8C%E4%B8%BA-k-%E7%9A%84%E5%AD%90%E6%95%B0%E7%BB%84"><span class="toc-number">1.4.1.</span> <span class="toc-text"> 560. 和为 K 的子数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#239-%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3%E6%9C%80%E5%A4%A7%E5%80%BC"><span class="toc-number">1.4.2.</span> <span class="toc-text"> 239. 滑动窗口最大值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#76-%E6%9C%80%E5%B0%8F%E8%A6%86%E7%9B%96%E5%AD%90%E4%B8%B2"><span class="toc-number">1.4.3.</span> <span class="toc-text"> 76. 最小覆盖子串</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%99%AE%E9%80%9A%E6%95%B0%E7%BB%84"><span class="toc-number">1.5.</span> <span class="toc-text"> 普通数组</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#53-%E6%9C%80%E5%A4%A7%E5%AD%90%E6%95%B0%E7%BB%84%E5%92%8C"><span class="toc-number">1.5.1.</span> <span class="toc-text"> 53. 最大子数组和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#56-%E5%90%88%E5%B9%B6%E5%8C%BA%E9%97%B4"><span class="toc-number">1.5.2.</span> <span class="toc-text"> 56. 合并区间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#189-%E8%BD%AE%E8%BD%AC%E6%95%B0%E7%BB%84"><span class="toc-number">1.5.3.</span> <span class="toc-text"> 189. 轮转数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#238-%E9%99%A4%E8%87%AA%E8%BA%AB%E4%BB%A5%E5%A4%96%E6%95%B0%E7%BB%84%E7%9A%84%E4%B9%98%E7%A7%AF"><span class="toc-number">1.5.4.</span> <span class="toc-text"> 238. 除自身以外数组的乘积</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#41-%E7%BC%BA%E5%A4%B1%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%AD%A3%E6%95%B0"><span class="toc-number">1.5.5.</span> <span class="toc-text"> 41. 缺失的第一个正数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9F%A9%E9%98%B5"><span class="toc-number">1.6.</span> <span class="toc-text"> 矩阵</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#73-%E7%9F%A9%E9%98%B5%E7%BD%AE%E9%9B%B6"><span class="toc-number">1.6.1.</span> <span class="toc-text"> 73. 矩阵置零</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#54-%E8%9E%BA%E6%97%8B%E7%9F%A9%E9%98%B5"><span class="toc-number">1.6.2.</span> <span class="toc-text"> 54. 螺旋矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#48-%E6%97%8B%E8%BD%AC%E5%9B%BE%E5%83%8F"><span class="toc-number">1.6.3.</span> <span class="toc-text"> 48. 旋转图像</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#240-%E6%90%9C%E7%B4%A2%E4%BA%8C%E7%BB%B4%E7%9F%A9%E9%98%B5-ii"><span class="toc-number">1.6.4.</span> <span class="toc-text"> 240. 搜索二维矩阵 II</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.</span> <span class="toc-text"> 链表</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#160-%E7%9B%B8%E4%BA%A4%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.1.</span> <span class="toc-text"> 160. 相交链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#206-%E5%8F%8D%E8%BD%AC%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.2.</span> <span class="toc-text"> 206. 反转链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#234-%E5%9B%9E%E6%96%87%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.3.</span> <span class="toc-text"> 234. 回文链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#141-%E7%8E%AF%E5%BD%A2%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.4.</span> <span class="toc-text"> 141. 环形链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#142-%E7%8E%AF%E5%BD%A2%E9%93%BE%E8%A1%A8-ii"><span class="toc-number">1.7.5.</span> <span class="toc-text"> 142. 环形链表 II</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#21-%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.6.</span> <span class="toc-text"> 21. 合并两个有序链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0"><span class="toc-number">1.7.7.</span> <span class="toc-text"> 2. 两数相加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-%E5%88%A0%E9%99%A4%E9%93%BE%E8%A1%A8%E7%9A%84%E5%80%92%E6%95%B0%E7%AC%AC-n-%E4%B8%AA%E7%BB%93%E7%82%B9"><span class="toc-number">1.7.8.</span> <span class="toc-text"> 19. 删除链表的倒数第 N 个结点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#24-%E4%B8%A4%E4%B8%A4%E4%BA%A4%E6%8D%A2%E9%93%BE%E8%A1%A8%E4%B8%AD%E7%9A%84%E8%8A%82%E7%82%B9"><span class="toc-number">1.7.9.</span> <span class="toc-text"> 24. 两两交换链表中的节点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#25-k-%E4%B8%AA%E4%B8%80%E7%BB%84%E7%BF%BB%E8%BD%AC%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.10.</span> <span class="toc-text"> 25. K 个一组翻转链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#138-%E9%9A%8F%E6%9C%BA%E9%93%BE%E8%A1%A8%E7%9A%84%E5%A4%8D%E5%88%B6"><span class="toc-number">1.7.11.</span> <span class="toc-text"> 138. 随机链表的复制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#148-%E6%8E%92%E5%BA%8F%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.12.</span> <span class="toc-text"> 148. 排序链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#23-%E5%90%88%E5%B9%B6-k-%E4%B8%AA%E5%8D%87%E5%BA%8F%E9%93%BE%E8%A1%A8"><span class="toc-number">1.7.13.</span> <span class="toc-text"> 23. 合并 K 个升序链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#146-lru-%E7%BC%93%E5%AD%98"><span class="toc-number">1.7.14.</span> <span class="toc-text"> 146. LRU 缓存</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.</span> <span class="toc-text"> 二叉树</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#94-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E4%B8%AD%E5%BA%8F%E9%81%8D%E5%8E%86"><span class="toc-number">1.8.1.</span> <span class="toc-text"> 94. 二叉树的中序遍历</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#104-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6"><span class="toc-number">1.8.2.</span> <span class="toc-text"> 104. 二叉树的最大深度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#226-%E7%BF%BB%E8%BD%AC%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.3.</span> <span class="toc-text"> 226. 翻转二叉树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#101-%E5%AF%B9%E7%A7%B0%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.4.</span> <span class="toc-text"> 101. 对称二叉树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#543-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E7%9B%B4%E5%BE%84"><span class="toc-number">1.8.5.</span> <span class="toc-text"> 543. 二叉树的直径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#102-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E5%B1%82%E5%BA%8F%E9%81%8D%E5%8E%86"><span class="toc-number">1.8.6.</span> <span class="toc-text"> 102. 二叉树的层序遍历</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#108-%E5%B0%86%E6%9C%89%E5%BA%8F%E6%95%B0%E7%BB%84%E8%BD%AC%E6%8D%A2%E4%B8%BA%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91"><span class="toc-number">1.8.7.</span> <span class="toc-text"> 108. 将有序数组转换为二叉搜索树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#98-%E9%AA%8C%E8%AF%81%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91"><span class="toc-number">1.8.8.</span> <span class="toc-text"> 98. 验证二叉搜索树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#230-%E4%BA%8C%E5%8F%89%E6%90%9C%E7%B4%A2%E6%A0%91%E4%B8%AD%E7%AC%AC-k-%E5%B0%8F%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-number">1.8.9.</span> <span class="toc-text"> 230. 二叉搜索树中第 K 小的元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#199-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E5%8F%B3%E8%A7%86%E5%9B%BE"><span class="toc-number">1.8.10.</span> <span class="toc-text"> 199. 二叉树的右视图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#114-%E4%BA%8C%E5%8F%89%E6%A0%91%E5%B1%95%E5%BC%80%E4%B8%BA%E9%93%BE%E8%A1%A8"><span class="toc-number">1.8.11.</span> <span class="toc-text"> 114. 二叉树展开为链表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#105-%E4%BB%8E%E5%89%8D%E5%BA%8F%E4%B8%8E%E4%B8%AD%E5%BA%8F%E9%81%8D%E5%8E%86%E5%BA%8F%E5%88%97%E6%9E%84%E9%80%A0%E4%BA%8C%E5%8F%89%E6%A0%91"><span class="toc-number">1.8.12.</span> <span class="toc-text"> 105. 从前序与中序遍历序列构造二叉树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#437-%E8%B7%AF%E5%BE%84%E6%80%BB%E5%92%8C-iii"><span class="toc-number">1.8.13.</span> <span class="toc-text"> 437. 路径总和 III</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#236-%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E6%9C%80%E8%BF%91%E5%85%AC%E5%85%B1%E7%A5%96%E5%85%88"><span class="toc-number">1.8.14.</span> <span class="toc-text"> 236. 二叉树的最近公共祖先</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#124-%E4%BA%8C%E5%8F%89%E6%A0%91%E4%B8%AD%E7%9A%84%E6%9C%80%E5%A4%A7%E8%B7%AF%E5%BE%84%E5%92%8C"><span class="toc-number">1.8.15.</span> <span class="toc-text"> 124. 二叉树中的最大路径和</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%BE%E8%AE%BA"><span class="toc-number">1.9.</span> <span class="toc-text"> 图论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#200-%E5%B2%9B%E5%B1%BF%E6%95%B0%E9%87%8F"><span class="toc-number">1.9.1.</span> <span class="toc-text"> 200. 岛屿数量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#994-%E8%85%90%E7%83%82%E7%9A%84%E6%A9%98%E5%AD%90"><span class="toc-number">1.9.2.</span> <span class="toc-text"> 994. 腐烂的橘子</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#207-%E8%AF%BE%E7%A8%8B%E8%A1%A8"><span class="toc-number">1.9.3.</span> <span class="toc-text"> 207. 课程表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#208-%E5%AE%9E%E7%8E%B0-trie%E5%89%8D%E7%BC%80%E6%A0%91"><span class="toc-number">1.9.4.</span> <span class="toc-text"> 208. 实现 Trie（前缀树）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E6%BA%AF"><span class="toc-number">1.10.</span> <span class="toc-text"> 回溯</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#46-%E5%85%A8%E6%8E%92%E5%88%97"><span class="toc-number">1.10.1.</span> <span class="toc-text"> 46. 全排列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#78-%E5%AD%90%E9%9B%86"><span class="toc-number">1.10.2.</span> <span class="toc-text"> 78. 子集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#17-%E7%94%B5%E8%AF%9D%E5%8F%B7%E7%A0%81%E7%9A%84%E5%AD%97%E6%AF%8D%E7%BB%84%E5%90%88"><span class="toc-number">1.10.3.</span> <span class="toc-text"> 17. 电话号码的字母组合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#39-%E7%BB%84%E5%90%88%E6%80%BB%E5%92%8C"><span class="toc-number">1.10.4.</span> <span class="toc-text"> 39. 组合总和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#22-%E6%8B%AC%E5%8F%B7%E7%94%9F%E6%88%90"><span class="toc-number">1.10.5.</span> <span class="toc-text"> 22. 括号生成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#79-%E5%8D%95%E8%AF%8D%E6%90%9C%E7%B4%A2"><span class="toc-number">1.10.6.</span> <span class="toc-text"> 79. 单词搜索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#131-%E5%88%86%E5%89%B2%E5%9B%9E%E6%96%87%E4%B8%B2"><span class="toc-number">1.10.7.</span> <span class="toc-text"> 131. 分割回文串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#51-n-%E7%9A%87%E5%90%8E"><span class="toc-number">1.10.8.</span> <span class="toc-text"> 51. N 皇后</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE"><span class="toc-number">1.11.</span> <span class="toc-text"> 二分查找</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#35-%E6%90%9C%E7%B4%A2%E6%8F%92%E5%85%A5%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.11.1.</span> <span class="toc-text"> 35. 搜索插入位置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#74-%E6%90%9C%E7%B4%A2%E4%BA%8C%E7%BB%B4%E7%9F%A9%E9%98%B5"><span class="toc-number">1.11.2.</span> <span class="toc-text"> 74. 搜索二维矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#34-%E5%9C%A8%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E6%9F%A5%E6%89%BE%E5%85%83%E7%B4%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%92%8C%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.11.3.</span> <span class="toc-text"> 34. 在排序数组中查找元素的第一个和最后一个位置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#33-%E6%90%9C%E7%B4%A2%E6%97%8B%E8%BD%AC%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84"><span class="toc-number">1.11.4.</span> <span class="toc-text"> 33. 搜索旋转排序数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#153-%E5%AF%BB%E6%89%BE%E6%97%8B%E8%BD%AC%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E6%9C%80%E5%B0%8F%E5%80%BC"><span class="toc-number">1.11.5.</span> <span class="toc-text"> 153. 寻找旋转排序数组中的最小值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%AF%BB%E6%89%BE%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%BA%8F%E6%95%B0%E7%BB%84%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0"><span class="toc-number">1.11.6.</span> <span class="toc-text"> 4. 寻找两个正序数组的中位数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%88"><span class="toc-number">1.12.</span> <span class="toc-text"> 栈</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#20-%E6%9C%89%E6%95%88%E7%9A%84%E6%8B%AC%E5%8F%B7"><span class="toc-number">1.12.1.</span> <span class="toc-text"> 20. 有效的括号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#155-%E6%9C%80%E5%B0%8F%E6%A0%88"><span class="toc-number">1.12.2.</span> <span class="toc-text"> 155. 最小栈</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#394-%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%A7%A3%E7%A0%81"><span class="toc-number">1.12.3.</span> <span class="toc-text"> 394. 字符串解码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#739-%E6%AF%8F%E6%97%A5%E6%B8%A9%E5%BA%A6"><span class="toc-number">1.12.4.</span> <span class="toc-text"> 739. 每日温度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#84-%E6%9F%B1%E7%8A%B6%E5%9B%BE%E4%B8%AD%E6%9C%80%E5%A4%A7%E7%9A%84%E7%9F%A9%E5%BD%A2"><span class="toc-number">1.12.5.</span> <span class="toc-text"> 84. 柱状图中最大的矩形</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A0%86"><span class="toc-number">1.13.</span> <span class="toc-text"> 堆</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#215-%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E7%AC%AC-k-%E4%B8%AA%E6%9C%80%E5%A4%A7%E5%85%83%E7%B4%A0"><span class="toc-number">1.13.1.</span> <span class="toc-text"> 215. 数组中的第 K 个最大元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#347-%E5%89%8D-k-%E4%B8%AA%E9%AB%98%E9%A2%91%E5%85%83%E7%B4%A0"><span class="toc-number">1.13.2.</span> <span class="toc-text"> 347. 前 K 个高频元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#295-%E6%95%B0%E6%8D%AE%E6%B5%81%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0"><span class="toc-number">1.13.3.</span> <span class="toc-text"> 295. 数据流的中位数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95"><span class="toc-number">1.14.</span> <span class="toc-text"> 贪心算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#121-%E4%B9%B0%E5%8D%96%E8%82%A1%E7%A5%A8%E7%9A%84%E6%9C%80%E4%BD%B3%E6%97%B6%E6%9C%BA"><span class="toc-number">1.14.1.</span> <span class="toc-text"> 121. 买卖股票的最佳时机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#55-%E8%B7%B3%E8%B7%83%E6%B8%B8%E6%88%8F"><span class="toc-number">1.14.2.</span> <span class="toc-text"> 55. 跳跃游戏</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#45-%E8%B7%B3%E8%B7%83%E6%B8%B8%E6%88%8F-ii"><span class="toc-number">1.14.3.</span> <span class="toc-text"> 45. 跳跃游戏 II</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#763-%E5%88%92%E5%88%86%E5%AD%97%E6%AF%8D%E5%8C%BA%E9%97%B4"><span class="toc-number">1.14.4.</span> <span class="toc-text"> 763. 划分字母区间</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="toc-number">1.15.</span> <span class="toc-text"> 动态规划</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#70-%E7%88%AC%E6%A5%BC%E6%A2%AF"><span class="toc-number">1.15.1.</span> <span class="toc-text"> 70. 爬楼梯</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#118-%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92"><span class="toc-number">1.15.2.</span> <span class="toc-text"> 118. 杨辉三角</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#198-%E6%89%93%E5%AE%B6%E5%8A%AB%E8%88%8D"><span class="toc-number">1.15.3.</span> <span class="toc-text"> 198. 打家劫舍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#279-%E5%AE%8C%E5%85%A8%E5%B9%B3%E6%96%B9%E6%95%B0"><span class="toc-number">1.15.4.</span> <span class="toc-text"> 279. 完全平方数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#322-%E9%9B%B6%E9%92%B1%E5%85%91%E6%8D%A2"><span class="toc-number">1.15.5.</span> <span class="toc-text"> 322. 零钱兑换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#139-%E5%8D%95%E8%AF%8D%E6%8B%86%E5%88%86"><span class="toc-number">1.15.6.</span> <span class="toc-text"> 139. 单词拆分</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#300-%E6%9C%80%E9%95%BF%E9%80%92%E5%A2%9E%E5%AD%90%E5%BA%8F%E5%88%97"><span class="toc-number">1.15.7.</span> <span class="toc-text"> 300. 最长递增子序列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#152-%E4%B9%98%E7%A7%AF%E6%9C%80%E5%A4%A7%E5%AD%90%E6%95%B0%E7%BB%84"><span class="toc-number">1.15.8.</span> <span class="toc-text"> 152. 乘积最大子数组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#416-%E5%88%86%E5%89%B2%E7%AD%89%E5%92%8C%E5%AD%90%E9%9B%86"><span class="toc-number">1.15.9.</span> <span class="toc-text"> 416. 分割等和子集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#32-%E6%9C%80%E9%95%BF%E6%9C%89%E6%95%88%E6%8B%AC%E5%8F%B7"><span class="toc-number">1.15.10.</span> <span class="toc-text"> 32. 最长有效括号</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E7%BB%B4%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="toc-number">1.16.</span> <span class="toc-text"> 多维动态规划</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#62-%E4%B8%8D%E5%90%8C%E8%B7%AF%E5%BE%84"><span class="toc-number">1.16.1.</span> <span class="toc-text"> 62. 不同路径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#64-%E6%9C%80%E5%B0%8F%E8%B7%AF%E5%BE%84%E5%92%8C"><span class="toc-number">1.16.2.</span> <span class="toc-text"> 64. 最小路径和</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%9C%80%E9%95%BF%E5%9B%9E%E6%96%87%E5%AD%90%E4%B8%B2"><span class="toc-number">1.16.3.</span> <span class="toc-text"> 5. 最长回文子串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1143-%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%AD%90%E5%BA%8F%E5%88%97"><span class="toc-number">1.16.4.</span> <span class="toc-text"> 1143. 最长公共子序列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#72-%E7%BC%96%E8%BE%91%E8%B7%9D%E7%A6%BB"><span class="toc-number">1.16.5.</span> <span class="toc-text"> 72. 编辑距离</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%80%E5%B7%A7"><span class="toc-number">1.17.</span> <span class="toc-text"> 技巧</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#136-%E5%8F%AA%E5%87%BA%E7%8E%B0%E4%B8%80%E6%AC%A1%E7%9A%84%E6%95%B0%E5%AD%97"><span class="toc-number">1.17.1.</span> <span class="toc-text"> 136. 只出现一次的数字</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#169-%E5%A4%9A%E6%95%B0%E5%85%83%E7%B4%A0"><span class="toc-number">1.17.2.</span> <span class="toc-text"> 169. 多数元素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#75-%E9%A2%9C%E8%89%B2%E5%88%86%E7%B1%BB"><span class="toc-number">1.17.3.</span> <span class="toc-text"> 75. 颜色分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#31-%E4%B8%8B%E4%B8%80%E4%B8%AA%E6%8E%92%E5%88%97"><span class="toc-number">1.17.4.</span> <span class="toc-text"> 31. 下一个排列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#287-%E5%AF%BB%E6%89%BE%E9%87%8D%E5%A4%8D%E6%95%B0"><span class="toc-number">1.17.5.</span> <span class="toc-text"> 287. 寻找重复数</span></a></li></ol></li></ol></li></ol>
+      
+  </div>
+</div>
+</div>
+      <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="likeclouders" class="lazyload">
+  <div class="sidebar-author-name">likeclouders</div>
+  <div class="sidebar-description">一别京华近十年 此心无日不悠然</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>Posts</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>Categories</div>
+    <div class="sidebar-state-number">0</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>Tags</div>
+    <div class="sidebar-state-number">0</div>
+  </div>
+</div>
+<div class="sidebar-social">
+  
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/123hxc itemprop="url" target="_blank" aria-label="github" rel="noopener external nofollow noreferrer"></a>
+    </div>
+  
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/3494362566625879?spm_id_from=333.1007.0.0 itemprop="url" target="_blank" aria-label="bilibili" rel="noopener external nofollow noreferrer"></a>
+    </div>
+  
+</div>
+<div class="sidebar-menu">
+  
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">Home</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">Archives</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">About</div>
+      </div>
+    
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
+        <div class="sidebar-menu-icon icon rotate">
+          &#xe62b;
+        </div>
+        <div class="sidebar-menu-link">Friend</div>
+      </div>
+    
+  
+</div>
+</div>
+    
+  </div>
+  
+    <div class="sidebar-btn-wrapper">
+      <div class="sidebar-toc-btn current"></div>
+      <div class="sidebar-common-btn"></div>
+    </div>
+  
+</nav>
+
+    </div>
+    
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+
+
+
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.0.6/dist/index.umd.js" integrity="sha384-vkGvf25gm1C1PbcoD5dNfc137HzNL&#x2F;hr1RKA5HniJOaawtvUmH5lTVFgFAruE9Ge" crossorigin="anonymous"></script>
+
+  <script>
+    window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["#ff5252","#ff7c7c","#ffafaf","#ffd0d0"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["#ff0000"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'))
+  </script>
+
+
+
+  
+<script src="https://npm.webcache.cn/theme-shokax-pjax@0.0.3/dist/index.umd.js" integrity="sha384-xneY1WY8hOfUzswrE4CrYq35N4BdVcxqxwHPr9zawE&#x2F;jMSCxD+jAPU55x&#x2F;jj3wlf" crossorigin="anonymous"></script>
+
+  <script>
+    function loadScripts(scripts, index) {
+      if (index < scripts.length) {
+        const script = scripts[index];
+        const src = script.getAttribute('src');
+
+        const loadScript = (scriptContent) => {
+          const scriptElement = document.createElement('script');
+          if (script.type) {
+            scriptElement.type = script.type;
+          }
+          scriptElement.text = scriptContent;
+          document.head.appendChild(scriptElement);
+          loadScripts(scripts, index + 1);
+        }
+
+        if (src) {
+          fetch(src)
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.statusText);
+              }
+              return response.text();
+            })
+            .then(scriptContent => {
+              loadScript(scriptContent);
+            })
+            .catch(error => {
+              console.error('Failed to load script:', src, error);
+            });
+        } else {
+          loadScript(script.text);
+        }
+      }
+    }
+    window.Pjax && new window.Pjax({
+      selectors: [
+        "#header img",
+        "#header picture",
+        "head title",
+        "#header-title",
+        "#subtitle-wrap",
+        "#main",
+        ".sidebar-widget",
+        ".sidebar-wrapper",
+        '#mobile-nav',
+        '#lazy-script'
+      ],
+      switches: {
+        "#header-title": Pjax.switches.outerHTML,
+        "#subtitle-wrap": Pjax.switches.outerHTML,
+        "#content": function(oldEl, newEl) {
+          const scripts = [...newEl.querySelectorAll('script')];
+          loadScripts(scripts, 0);
+          oldEl.outerHTML = newEl.outerHTML
+          this.onSwitch()
+        },
+        "#mobile-nav": Pjax.switches.outerHTML,
+        '#lazy-script': function(oldEl, newEl) {
+          const scripts = [...newEl.querySelectorAll('script')];
+          loadScripts(scripts, 0);
+          oldEl.innerHTML = newEl.innerHTML
+          this.onSwitch()
+        },
+      },
+      cacheBust: false
+    })
+  </script>
+  
+<script src="/js/pjax.js"></script>
+
+
+
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+    
+    
+      
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+    
+    
+      <script type="module" data-pjax>
+        const PhotoSwipeLightbox = (await safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+        
+        const pswp = () => {
+          if (_$$('.article-entry a.article-gallery-item').length > 0) {
+            new PhotoSwipeLightbox({
+              gallery: '.article-entry',
+              children: 'a.article-gallery-item',
+              pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+            }).init();
+          }
+          if(_$$('.article-gallery a.article-gallery-item').length > 0) {
+            new PhotoSwipeLightbox({
+              gallery: '.article-gallery',
+              children: 'a.article-gallery-item',
+              pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+            }).init();
+          }
+          window.lightboxStatus = 'done';
+          window.removeEventListener('lightbox:ready', pswp);
+        }
+        if(window.lightboxStatus === 'ready') {
+          pswp()
+        } else {
+          window.addEventListener('lightbox:ready', pswp);
+        }
+      </script>
+      
+
+
+
+
+
+
+
+
+    
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.2.0' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+
+
+
+  </body>
+  </html>
+
